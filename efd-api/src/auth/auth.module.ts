@@ -15,5 +15,6 @@ import { JwtRefreshStrategy } from './strategies/jwt-refresh.strategy';
     PassportModule, 
     JwtModule.register({}),
   ],
+  exports: [AuthService],
 })
 export class AuthModule {}
