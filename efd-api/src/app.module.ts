@@ -6,9 +6,10 @@ import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { CourierModule } from './courier/courier.module';
+import { ToursModule } from './tours/tours.module';
 
 @Module({
-  imports: [PrismaModule, AuthModule, UsersModule, CourierModule],
+  imports: [PrismaModule, AuthModule, UsersModule, CourierModule, ToursModule],
   controllers: [AppController],
   providers: [AppService, PrismaService],
 })

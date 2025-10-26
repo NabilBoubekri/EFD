@@ -11,9 +11,9 @@ import { JwtPayload } from '../types/jwt-payload.type';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
-    constructor(private reflector: Reflector) {}
+  constructor(private reflector: Reflector) {}
 
-    canActivate(ctx: ExecutionContext): boolean {
+  canActivate(ctx: ExecutionContext): boolean {
     const requiredRoles = this.reflector.getAllAndOverride<UserRole[]>(
       ROLES_KEY,
       [ctx.getHandler(), ctx.getClass()],
@@ -31,5 +31,5 @@ export class RolesGuard implements CanActivate {
       throw new ForbiddenException('Insufficient role');
     }
     return true;
-    }
+  }
 }
