@@ -1,0 +1,8 @@
+export enum PackageStatus {
+    CREATED = 'CREATED',
+    ASSIGNED = 'ASSIGNED',
+    OUT_FOR_DELIVERY = 'OUT_FOR_DELIVERY',
+    DELIVERED = 'DELIVERED',
+    FAILED = 'FAILED',
+    CANCELED = 'CANCELED',
+}
