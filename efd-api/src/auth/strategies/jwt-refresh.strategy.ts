@@ -1,14 +1,17 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import { PassportStrategy } from "@nestjs/passport";
 import { UserRole } from "@prisma/client";
 import { ExtractJwt, Strategy } from "passport-jwt";
 
 @Injectable()
 export class JwtRefreshStrategy extends PassportStrategy(Strategy, "jwt-refresh"){
-    constructor(){
+    constructor( config: ConfigService) {
+        const secret = config.get<string>('JWT_REFRESH_SECRET');
+        if (!secret) throw new Error('JWT_REFRESH_SECRET missing in .env');
         super({
             jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-            secretOrKey: process.env.JWT_REFRESH_SECRET,
+            secretOrKey: secret,
             passReqToCallback: true,
             ignoreExpiration: false,
         });

@@ -13,6 +13,8 @@ struct LoginView: View {
     @State private var isLoading: Bool = false
     @State private var showError: Bool = false
     @State private var errorMessage: String = ""
+    @StateObject private var auth = AuthViewModel.shared
+
     
     var body: some View {
         ZStack {
@@ -159,15 +161,20 @@ struct LoginView: View {
             showError(message: "Veuillez remplir tous les champs")
             return
         }
-        
+
         isLoading = true
-        
-        // Simulation appel API
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+
+        Task {
+            let success = await auth.login(email: email, password: password)
             isLoading = false
-            // Ici vous intégrerez votre logique d'authentification réelle
+
+            if !success {
+                showError(message: "Email ou mot de passe incorrect")
+            }
         }
     }
+
+
     
     private func showError(message: String) {
         errorMessage = message

@@ -11,6 +11,8 @@ import SwiftUI
 struct DashboardView: View {
     @State private var deliveries = MockData.deliveries
     @State private var selectedStatus: DeliveryStatus?
+    @StateObject private var auth = AuthViewModel.shared
+
     
     private var filteredDeliveries: [Delivery] {
         if let status = selectedStatus {
@@ -27,17 +29,21 @@ struct DashboardView: View {
                 VStack(spacing: 20) {
                     // Header
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Bonjour, Livreur")
+                        Text("Bonjour, \(auth.userEmail)")
                             .font(.title2)
                             .fontWeight(.bold)
-                            .foregroundColor(.black)
                         
+                        Text("Rôle : \(auth.userRole)")
+                            .font(.subheadline)
+                            .foregroundColor(.gray)
+
                         Text("Aujourd'hui, \(Date().formatted(date: .complete, time: .omitted))")
                             .font(.subheadline)
                             .foregroundColor(.gray)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
+
                     
                     // Cartes de statistiques
                     LazyVGrid(columns: [
