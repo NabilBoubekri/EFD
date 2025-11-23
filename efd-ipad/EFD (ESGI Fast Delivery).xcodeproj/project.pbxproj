@@ -7,32 +7,19 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		4793FB702EA27F8300F035ED /* EFD (ESGI Fast Delivery).app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "EFD (ESGI Fast Delivery).app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4745E8F42EBD256B00851B3D /* EFD (ESGI Fast Delivery).app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "EFD (ESGI Fast Delivery).app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		4793FB822EA27F8500F035ED /* Exceptions for "EFD (ESGI Fast Delivery)" folder in "EFD (ESGI Fast Delivery)" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Resources/Info.plist,
-			);
-			target = 4793FB6F2EA27F8300F035ED /* EFD (ESGI Fast Delivery) */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		4793FB722EA27F8300F035ED /* EFD (ESGI Fast Delivery) */ = {
+		4745E8F62EBD256B00851B3D /* EFD (ESGI Fast Delivery) */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				4793FB822EA27F8500F035ED /* Exceptions for "EFD (ESGI Fast Delivery)" folder in "EFD (ESGI Fast Delivery)" target */,
-			);
 			path = "EFD (ESGI Fast Delivery)";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		4793FB6D2EA27F8300F035ED /* Frameworks */ = {
+		4745E8F12EBD256B00851B3D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -42,18 +29,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		4793FB672EA27F8300F035ED = {
+		4745E8EB2EBD256B00851B3D = {
 			isa = PBXGroup;
 			children = (
-				4793FB722EA27F8300F035ED /* EFD (ESGI Fast Delivery) */,
-				4793FB712EA27F8300F035ED /* Products */,
+				4745E8F62EBD256B00851B3D /* EFD (ESGI Fast Delivery) */,
+				4745E8F52EBD256B00851B3D /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		4793FB712EA27F8300F035ED /* Products */ = {
+		4745E8F52EBD256B00851B3D /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				4793FB702EA27F8300F035ED /* EFD (ESGI Fast Delivery).app */,
+				4745E8F42EBD256B00851B3D /* EFD (ESGI Fast Delivery).app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -61,64 +48,64 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		4793FB6F2EA27F8300F035ED /* EFD (ESGI Fast Delivery) */ = {
+		4745E8F32EBD256B00851B3D /* EFD (ESGI Fast Delivery) */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 4793FB832EA27F8500F035ED /* Build configuration list for PBXNativeTarget "EFD (ESGI Fast Delivery)" */;
+			buildConfigurationList = 4745E8FF2EBD256D00851B3D /* Build configuration list for PBXNativeTarget "EFD (ESGI Fast Delivery)" */;
 			buildPhases = (
-				4793FB6C2EA27F8300F035ED /* Sources */,
-				4793FB6D2EA27F8300F035ED /* Frameworks */,
-				4793FB6E2EA27F8300F035ED /* Resources */,
+				4745E8F02EBD256B00851B3D /* Sources */,
+				4745E8F12EBD256B00851B3D /* Frameworks */,
+				4745E8F22EBD256B00851B3D /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				4793FB722EA27F8300F035ED /* EFD (ESGI Fast Delivery) */,
+				4745E8F62EBD256B00851B3D /* EFD (ESGI Fast Delivery) */,
 			);
 			name = "EFD (ESGI Fast Delivery)";
 			packageProductDependencies = (
 			);
 			productName = "EFD (ESGI Fast Delivery)";
-			productReference = 4793FB702EA27F8300F035ED /* EFD (ESGI Fast Delivery).app */;
+			productReference = 4745E8F42EBD256B00851B3D /* EFD (ESGI Fast Delivery).app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		4793FB682EA27F8300F035ED /* Project object */ = {
+		4745E8EC2EBD256B00851B3D /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
-					4793FB6F2EA27F8300F035ED = {
+					4745E8F32EBD256B00851B3D = {
 						CreatedOnToolsVersion = 26.0.1;
 					};
 				};
 			};
-			buildConfigurationList = 4793FB6B2EA27F8300F035ED /* Build configuration list for PBXProject "EFD (ESGI Fast Delivery)" */;
+			buildConfigurationList = 4745E8EF2EBD256B00851B3D /* Build configuration list for PBXProject "EFD (ESGI Fast Delivery)" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = 4793FB672EA27F8300F035ED;
+			mainGroup = 4745E8EB2EBD256B00851B3D;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 4793FB712EA27F8300F035ED /* Products */;
+			productRefGroup = 4745E8F52EBD256B00851B3D /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				4793FB6F2EA27F8300F035ED /* EFD (ESGI Fast Delivery) */,
+				4745E8F32EBD256B00851B3D /* EFD (ESGI Fast Delivery) */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		4793FB6E2EA27F8300F035ED /* Resources */ = {
+		4745E8F22EBD256B00851B3D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -128,7 +115,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		4793FB6C2EA27F8300F035ED /* Sources */ = {
+		4745E8F02EBD256B00851B3D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -138,71 +125,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		4793FB842EA27F8500F035ED /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 55NT9D49YG;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "EFD (ESGI Fast Delivery)/Info.plist";
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "ESGI.EFD--ESGI-Fast-Delivery-";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		4793FB852EA27F8500F035ED /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 55NT9D49YG;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "EFD (ESGI Fast Delivery)/Info.plist";
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "ESGI.EFD--ESGI-Fast-Delivery-";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		4793FB862EA27F8500F035ED /* Debug */ = {
+		4745E8FD2EBD256D00851B3D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -266,7 +189,7 @@
 			};
 			name = Debug;
 		};
-		4793FB872EA27F8500F035ED /* Release */ = {
+		4745E8FE2EBD256D00851B3D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -323,28 +246,92 @@
 			};
 			name = Release;
 		};
+		4745E9002EBD256D00851B3D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 55NT9D49YG;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "ESGI.EFD--ESGI-Fast-Delivery-";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4745E9012EBD256D00851B3D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 55NT9D49YG;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "ESGI.EFD--ESGI-Fast-Delivery-";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		4793FB6B2EA27F8300F035ED /* Build configuration list for PBXProject "EFD (ESGI Fast Delivery)" */ = {
+		4745E8EF2EBD256B00851B3D /* Build configuration list for PBXProject "EFD (ESGI Fast Delivery)" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4793FB862EA27F8500F035ED /* Debug */,
-				4793FB872EA27F8500F035ED /* Release */,
+				4745E8FD2EBD256D00851B3D /* Debug */,
+				4745E8FE2EBD256D00851B3D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		4793FB832EA27F8500F035ED /* Build configuration list for PBXNativeTarget "EFD (ESGI Fast Delivery)" */ = {
+		4745E8FF2EBD256D00851B3D /* Build configuration list for PBXNativeTarget "EFD (ESGI Fast Delivery)" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4793FB842EA27F8500F035ED /* Debug */,
-				4793FB852EA27F8500F035ED /* Release */,
+				4745E9002EBD256D00851B3D /* Debug */,
+				4745E9012EBD256D00851B3D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 4793FB682EA27F8300F035ED /* Project object */;
+	rootObject = 4745E8EC2EBD256B00851B3D /* Project object */;
 }
