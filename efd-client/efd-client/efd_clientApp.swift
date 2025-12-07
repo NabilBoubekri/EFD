@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct efd_clientApp: App {
+    @StateObject var session = SessionViewModel()
+  
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environmentObject(session)
         }
     }
 }

@@ -26,6 +26,8 @@ final class ApiClient {
     private let baseURL = URL(string: "http://localhost:3000")!
     private let urlSession: URLSession
     private let jsonDecoder: JSONDecoder
+    private var accessToken: String?
+    private var refreshToken: String?
     
     private init(
         urlSession: URLSession = .shared,
@@ -60,6 +62,16 @@ final class ApiClient {
             throw URLError(.badServerResponse)
         }
         
+//        print("----- API RESPONSE DEBUG -----")
+//        print("Status Code:", httpResponse.statusCode)
+//        print("Headers:", httpResponse.allHeaderFields)
+//        if let bodyString = String(data: data, encoding: .utf8) {
+//            print("Body:", bodyString)
+//        } else {
+//            print("Body: <non printable>")
+//        }
+//        print("-------------------------------")
+        
         guard (200...299).contains(httpResponse.statusCode) else {
             throw URLError(.badServerResponse)
         }
@@ -68,6 +80,18 @@ final class ApiClient {
     }
     
     private func getAccessToken() -> String? {
-        return nil
+        return accessToken
+    }
+    
+    public func setAccessToken(_ token: String) {
+        self.accessToken = token
+    }
+    
+    private func getRefreshToken() -> String? {
+        return refreshToken
+    }
+    
+    public func setRefreshToken(_ token: String) {
+        self.refreshToken = token
     }
 }

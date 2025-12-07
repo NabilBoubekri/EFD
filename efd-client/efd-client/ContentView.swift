@@ -16,23 +16,9 @@ struct ContentView: View {
             Text("Hello, world!")
         }
         .padding()
-        .task {
-          let client = ApiClient(endpoint: Endpoint(method: .GET, path: ""))
-
-                  do {
-                      let result: [Messsage] = try await client.fetchData()
-                      print(result)
-                  } catch {
-                      print(error)
-                  }
-        }
     }
-    }
+}
 
 #Preview {
     ContentView()
-}
-
-struct Messsage: Decodable {
-  let message: String
 }
