@@ -22,3 +22,16 @@ struct RegisterRequest: Encodable {
 }
 
 struct EmptyResponse: Decodable {}
+
+struct RefreshRequest: Encodable {
+    let refreshToken: String
+}
+
+struct RefreshResponse: Decodable {
+    let accessToken: String
+    let refreshToken: String
+}
+
+struct UserResponse: Decodable {
+    let email: String
+}

@@ -14,8 +14,15 @@ struct AccountView: View {
     var body: some View {
         Form {
             Section("Mon compte") {
-                Text("Vous êtes connecté.")
-                    .foregroundColor(.primary)
+                if vm.isLoading {
+                    ProgressView()
+                } else if let user = vm.user {
+                    Text("Vous êtes connecté en tant que : \(user.email).")
+                        .foregroundColor(.primary)
+                } else {
+                    Text("Vous êtes connecté.")
+                        .foregroundColor(.primary)
+                }
             }
 
             if let error = vm.errorMessage {
@@ -47,5 +54,12 @@ struct AccountView: View {
             }
         }
         .navigationTitle("Compte")
+        .task {
+            await vm.loadCurrentUser()
+        }
     }
+}
+
+#Preview {
+    AccountView()
 }

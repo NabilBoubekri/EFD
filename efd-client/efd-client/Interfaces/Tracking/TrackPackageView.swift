@@ -72,7 +72,7 @@ struct TrackPackageView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Tracking : \(pkg.trackingId)")
                             .font(.headline)
-                        Text("Statut : \(pkg.status.rawValue)")
+                        Text("Statut : \(pkg.status.displayName)")
                             .font(.subheadline)
 
                         Text("Destination :")

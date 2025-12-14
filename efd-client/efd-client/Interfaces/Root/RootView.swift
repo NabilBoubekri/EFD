@@ -31,7 +31,7 @@ struct MainTabView: View {
 
             TrackPackageView()
                 .tabItem {
-                    Label("Nouveau", systemImage: "plus.circle")
+                    Label("Traquer un colis", systemImage: "plus.circle")
                 }
 
             AccountView()

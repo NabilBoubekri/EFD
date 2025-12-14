@@ -74,7 +74,7 @@ struct PackageRowView: View {
             Text("Tracking: \(package.trackingId)")
                 .font(.headline)
 
-            Text("Statut : \(package.status.rawValue)")
+            Text("Statut : \(package.status.displayName)")
                 .font(.subheadline)
 
             Text("Destination : \(package.deliveryAddress.city)")
@@ -92,7 +92,7 @@ struct PackageDetailView: View {
         Form {
             Section("Informations") {
                 Text("Tracking ID : \(package.trackingId)")
-                Text("Statut : \(package.status.rawValue)")
+                Text("Statut : \(package.status.displayName)")
                 Text("Créé le : \(package.createdAt)")
             }
             .textSelection(.enabled)

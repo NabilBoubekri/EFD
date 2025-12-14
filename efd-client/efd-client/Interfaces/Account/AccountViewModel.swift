@@ -12,6 +12,7 @@ import Combine
 final class AccountViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
+    @Published var user: UserResponse?
 
     private let authService: AuthService
 
@@ -30,4 +31,19 @@ final class AccountViewModel: ObservableObject {
         }
         isLoading = false
     }
+    
+    func loadCurrentUser() async {
+            isLoading = true
+            errorMessage = nil
+
+            do {
+                let user = try await authService.getCurrentUser()
+                self.user = user
+            } catch {
+                print("getCurrentUser error:", error)
+                errorMessage = "Impossible de charger les informations du compte."
+            }
+
+            isLoading = false
+        }
 }
