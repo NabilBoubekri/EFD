@@ -15,4 +15,9 @@ struct Address: Codable, Identifiable {
     let lng: Double?
 }
 
-
+struct CreateAddressPayload: Encodable {
+    let street: String
+    let city: String
+    let postalCode: String
+    let country: String
+}

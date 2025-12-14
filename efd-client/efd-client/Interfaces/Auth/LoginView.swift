@@ -57,6 +57,15 @@ struct LoginView: View {
                         .font(.footnote)
                 }
                 .padding(.top, 8)
+                
+                NavigationLink {
+                    TrackPackageView()
+                } label: {
+                    Text("Continuer sans compte")
+                        .font(.footnote)
+                }
+                .padding(.top, 8)
+
 
                 Spacer()
             }

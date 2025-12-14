@@ -11,12 +11,33 @@ struct RootView: View {
     @EnvironmentObject var session: SessionViewModel
     
     var body: some View {
-        if session.isAuthenticated {
-            //MainTabView()
-            //LoginView(session: session)
-            ContentView()
+        if session.isRestoring {
+            ProgressView("Chargement…")
+        } else if session.isAuthenticated {
+            MainTabView()
         } else {
             LoginView(session: session)
+        }
+    }
+}
+
+struct MainTabView: View {
+    var body: some View {
+        TabView {
+            MyPackagesView()
+                .tabItem {
+                    Label("Mes colis", systemImage: "shippingbox")
+                }
+
+            TrackPackageView()
+                .tabItem {
+                    Label("Nouveau", systemImage: "plus.circle")
+                }
+
+            AccountView()
+                .tabItem {
+                    Label("Compte", systemImage: "person.circle")
+                }
         }
     }
 }

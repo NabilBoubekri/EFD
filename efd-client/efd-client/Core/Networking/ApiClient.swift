@@ -62,15 +62,15 @@ final class ApiClient {
             throw URLError(.badServerResponse)
         }
         
-//        print("----- API RESPONSE DEBUG -----")
-//        print("Status Code:", httpResponse.statusCode)
-//        print("Headers:", httpResponse.allHeaderFields)
-//        if let bodyString = String(data: data, encoding: .utf8) {
-//            print("Body:", bodyString)
-//        } else {
-//            print("Body: <non printable>")
-//        }
-//        print("-------------------------------")
+        print("----- API RESPONSE DEBUG -----")
+        print("Status Code:", httpResponse.statusCode)
+        print("Headers:", httpResponse.allHeaderFields)
+        if let bodyString = String(data: data, encoding: .utf8) {
+            print("Body:", bodyString)
+        } else {
+            print("Body: <non printable>")
+        }
+        print("-------------------------------")
         
         guard (200...299).contains(httpResponse.statusCode) else {
             throw URLError(.badServerResponse)

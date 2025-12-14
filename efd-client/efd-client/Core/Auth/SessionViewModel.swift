@@ -14,9 +14,15 @@ final class SessionViewModel: ObservableObject {
     @Published var isRestoring: Bool = false
 
     private let tokenStore: TokenStore
+    private let api: ApiClient
 
-    init(tokenStore: TokenStore = DefaultTokenStore()) {
+    init(
+        tokenStore: TokenStore = DefaultTokenStore(),
+        api: ApiClient = .shared
+    ) {
         self.tokenStore = tokenStore
+        self.api = api
+
         Task { await restoreSession() }
     }
 
@@ -24,19 +30,31 @@ final class SessionViewModel: ObservableObject {
         isRestoring = true
         defer { isRestoring = false }
 
-        if tokenStore.loadTokens() != nil {
-            isAuthenticated = true
-        } else {
+        guard let tokens = tokenStore.loadTokens() else {
             isAuthenticated = false
+            return
         }
+
+        api.setAccessToken(tokens.accessToken)
+        api.setRefreshToken(tokens.refreshToken)
+
+        isAuthenticated = true
     }
 
     func logout() {
         tokenStore.clear()
+        api.setAccessToken("")
+        api.setRefreshToken("")
         isAuthenticated = false
     }
 
     func refreshSessionState() {
-        isAuthenticated = (tokenStore.loadTokens() != nil)
+        if let tokens = tokenStore.loadTokens() {
+            api.setAccessToken(tokens.accessToken)
+            api.setRefreshToken(tokens.refreshToken)
+            isAuthenticated = true
+        } else {
+            isAuthenticated = false
+        }
     }
 }

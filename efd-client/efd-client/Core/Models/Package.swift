@@ -24,3 +24,9 @@ struct Package: Codable, Identifiable {
     let updatedAt: String
     let proof: ProofOfDelivery?
 }
+
+struct CreatePackageRequest: Encodable {
+    let pickupAddress: CreateAddressPayload
+    let deliveryAddress: CreateAddressPayload
+    let weight: Double
+}
