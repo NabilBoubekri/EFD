@@ -46,3 +46,15 @@ enum DeliveryStatus: String, CaseIterable {
         }
     }
 }
+
+extension DeliveryStatus {
+    var localizedLabel: String {
+        switch self {
+        case .pending: return "filter_pending".localized
+        case .inProgress: return "filter_in_progress".localized
+        case .delivered: return "filter_delivered".localized
+        case .failed: return "filter_failed".localized
+        case .validated: return "filter_validated".localized
+        }
+    }
+}

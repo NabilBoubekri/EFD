@@ -8,16 +8,24 @@
 import SwiftUI
 
 struct ContentView: View {
-    
     @StateObject private var auth = AuthViewModel.shared
+    @ObservedObject private var lang = LanguageManager.shared
 
     var body: some View {
+        Group {
             if auth.isAuthenticated {
-                DashboardView()
+                NavigationView {
+                    DashboardView()
+                }
             } else {
-                LoginView()
+                NavigationView {
+                    LoginView()
+                }
             }
         }
+        .environment(\.locale, lang.locale)
+        .id(lang.appLanguage)               
+    }
 }
 
 #Preview {

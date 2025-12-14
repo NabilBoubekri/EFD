@@ -22,28 +22,45 @@ class AuthViewModel: ObservableObject {
         do {
             let result = try await AuthService.shared.login(email: email, password: password)
 
-            // Stockage des données
-            self.isAuthenticated = true
+            // Mise à jour de l'état en mémoire
             self.userEmail = result.user.email
             self.userRole = result.user.role
+            self.isAuthenticated = true
 
-            // Stockage token si besoin
-            UserDefaults.standard.set(result.access_token, forKey: "accessToken")
-            UserDefaults.standard.set(result.refresh_token, forKey: "refreshToken")
+            // Stockage persistant uniforme
+            UserDefaults.standard.set(result.access_token, forKey: "access_token")
+            UserDefaults.standard.set(result.refresh_token, forKey: "refresh_token")
+            UserDefaults.standard.set(result.user.email, forKey: "user_email")
+            UserDefaults.standard.set(result.user.role, forKey: "user_role")
 
             return true
+
         } catch {
             print("Login error:", error)
             return false
         }
     }
 
-    func logout() {
-        isAuthenticated = false
-        userEmail = ""
-        userRole = ""
+    func loadSession() {
+        let token = UserDefaults.standard.string(forKey: "access_token")
 
-        UserDefaults.standard.removeObject(forKey: "accessToken")
-        UserDefaults.standard.removeObject(forKey: "refreshToken")
+        if token != nil {
+            self.userEmail = UserDefaults.standard.string(forKey: "user_email") ?? ""
+            self.userRole = UserDefaults.standard.string(forKey: "user_role") ?? ""
+            self.isAuthenticated = true
+        } else {
+            self.isAuthenticated = false
+        }
     }
+
+    func logout() {
+        UserDefaults.standard.removeObject(forKey: "access_token")
+        UserDefaults.standard.removeObject(forKey: "refresh_token")
+        UserDefaults.standard.removeObject(forKey: "user_email")
+        UserDefaults.standard.removeObject(forKey: "user_role")
+        
+        self.isAuthenticated = false
+    }
+
+
 }

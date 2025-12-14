@@ -15,32 +15,24 @@ struct LoginView: View {
     @State private var errorMessage: String = ""
     @StateObject private var auth = AuthViewModel.shared
 
-    
     var body: some View {
         ZStack {
-            // Arrière-plan en dégradé de gris
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color(.systemGray6),
-                    Color(.systemGray5),
-                    Color(.systemGray4)
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            
+            // FOND NOIR SIMPLE
+            Color.black.ignoresSafeArea()
             
             VStack(spacing: 30) {
+                
                 // Header
                 VStack(spacing: 15) {
                     Image(systemName: "box.truck.fill")
                         .font(.system(size: 60))
-                        .foregroundColor(.black)
+                        .foregroundColor(.white)
                     
                     Text("EFD-Livreur Pro")
                         .font(.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.black)
+                        .foregroundColor(.white)
                     
                     Text("Connectez-vous à votre espace")
                         .font(.subheadline)
@@ -48,13 +40,14 @@ struct LoginView: View {
                 }
                 .padding(.top, 50)
                 
-                // Formulaire de connexion
+                
+                // Formulaire
                 VStack(spacing: 20) {
-                    // Champ email
+                    
+                    // Email
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Email")
                             .font(.caption)
-                            .fontWeight(.semibold)
                             .foregroundColor(.gray)
                         
                         HStack {
@@ -65,21 +58,17 @@ struct LoginView: View {
                                 .textContentType(.emailAddress)
                                 .keyboardType(.emailAddress)
                                 .autocapitalization(.none)
+                                .foregroundColor(.white)
                         }
                         .padding()
-                        .background(Color(.systemGray6))
+                        .background(Color(.darkGray))
                         .cornerRadius(12)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.gray.opacity(0.3), lineWidth: 1)
-                        )
                     }
                     
-                    // Champ mot de passe
+                    // Password
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Mot de passe")
                             .font(.caption)
-                            .fontWeight(.semibold)
                             .foregroundColor(.gray)
                         
                         HStack {
@@ -87,20 +76,17 @@ struct LoginView: View {
                                 .foregroundColor(.gray)
                             
                             SecureField("••••••••", text: $password)
-                                .textContentType(.password)
+                                .foregroundColor(.white)
                         }
                         .padding()
-                        .background(Color(.systemGray6))
+                        .background(Color(.darkGray))
                         .cornerRadius(12)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.gray.opacity(0.3), lineWidth: 1)
-                        )
                     }
                 }
                 .padding(.horizontal, 30)
                 
-                // Bouton de connexion
+                
+                // Bouton connexion
                 Button(action: handleLogin) {
                     HStack {
                         if isLoading {
@@ -113,49 +99,48 @@ struct LoginView: View {
                     }
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(isLoading ? Color.gray : Color.black)
+                    .background(Color.gray.opacity(0.3))
                     .foregroundColor(.white)
                     .cornerRadius(12)
-                    .shadow(color: .black.opacity(0.1), radius: 5, x: 0, y: 2)
                 }
                 .disabled(isLoading)
                 .padding(.horizontal, 30)
                 
-                // Lien mot de passe oublié
-                Button("Mot de passe oublié ?") {
-                    // Action pour mot de passe oublié
-                }
-                .font(.caption)
-                .foregroundColor(.gray)
+                
+                Button("Mot de passe oublié ?") {}
+                    .font(.caption)
+                    .foregroundColor(.gray)
                 
                 Spacer()
                 
-                // Footer
                 VStack(spacing: 10) {
                     Text("Problème de connexion ?")
                         .font(.caption)
                         .foregroundColor(.gray)
                     
-                    Button("Contacter l'administrateur") {
-                        // Action contact admin
-                    }
-                    .font(.caption)
-                    .foregroundColor(.black)
+                    Button("Contacter l'administrateur") {}
+                        .font(.caption)
+                        .foregroundColor(.white)
                 }
                 .padding(.bottom, 30)
             }
             
-            // Alert d'erreur
+            
+            // ALERTE ERREUR
             if showError {
                 VStack {
-                    //
+                    Text(errorMessage)
+                        .foregroundColor(.white)
+                        .padding()
+                        .background(Color.red.opacity(0.9))
+                        .cornerRadius(10)
+                        .padding(.top, 40)
+                    Spacer()
                 }
             }
         }
-        .animation(.easeInOut(duration: 0.3), value: isLoading)
-        .animation(.easeInOut(duration: 0.3), value: showError)
     }
-    
+
     private func handleLogin() {
         guard !email.isEmpty, !password.isEmpty else {
             showError(message: "Veuillez remplir tous les champs")
@@ -173,21 +158,16 @@ struct LoginView: View {
             }
         }
     }
-
-
     
     private func showError(message: String) {
         errorMessage = message
         showError = true
-        
-        // Auto-dismiss après 3 secondes
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-            withAnimation {
-                showError = false
-            }
+            withAnimation { showError = false }
         }
     }
 }
+
 
 
 #Preview {

@@ -12,130 +12,140 @@ struct DashboardView: View {
     @State private var deliveries = MockData.deliveries
     @State private var selectedStatus: DeliveryStatus?
     @StateObject private var auth = AuthViewModel.shared
+    @ObservedObject private var lang = LanguageManager.shared
 
-    
     private var filteredDeliveries: [Delivery] {
         if let status = selectedStatus {
             return deliveries.filter { $0.status == status }
         }
         return deliveries
     }
-    
+
     private var stats = MockData.todaysStats
-    
+
     var body: some View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 20) {
-                    // Header
+                    
+                    // HEADER
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Bonjour, \(auth.userEmail)")
+                        Text("\("hello".localized), \(auth.userEmail)")
                             .font(.title2)
                             .fontWeight(.bold)
-                        
-                        Text("Rôle : \(auth.userRole)")
+                            .foregroundColor(.white)
+
+                        Text("\("role".localized) \(auth.userRole)")
                             .font(.subheadline)
                             .foregroundColor(.gray)
 
-                        Text("Aujourd'hui, \(Date().formatted(date: .complete, time: .omitted))")
+                        Text("\("today".localized), \(Date().formatted(date: .complete, time: .omitted))")
                             .font(.subheadline)
                             .foregroundColor(.gray)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
-
                     
-                    // Cartes de statistiques
+                    
+                    // CARDS
                     LazyVGrid(columns: [
                         GridItem(.flexible()),
                         GridItem(.flexible())
                     ], spacing: 16) {
+                        
                         StatsCardView(
-                            title: "TOTAL",
+                            title: "total".localized,
                             value: "\(stats.total)",
-                            subtitle: "Livraisons",
+                            subtitle: "deliveries".localized,
                             icon: "shippingbox",
                             color: .gray
                         )
                         
                         StatsCardView(
-                            title: "TERMINÉES",
+                            title: "completed".localized,
                             value: "\(stats.completed)",
-                            subtitle: "Aujourd'hui",
+                            subtitle: "today_small".localized,
                             icon: "checkmark.circle",
                             color: .green
                         )
-                        
+
                         StatsCardView(
-                            title: "EN ATTENTE",
+                            title: "pending".localized,
                             value: "\(stats.pending)",
-                            subtitle: "À livrer",
+                            subtitle: "to_deliver".localized,
                             icon: "clock",
                             color: .orange
                         )
-                        
+
                         StatsCardView(
-                            title: "DURÉE",
+                            title: "duration".localized,
                             value: "6h30",
-                            subtitle: "Estimée totale",
+                            subtitle: "estimated_total".localized,
                             icon: "timer",
                             color: .blue
                         )
                     }
                     .padding(.horizontal)
                     
-                    // Filtres par statut
+                    
+                    // FILTRES
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
-                            Button("Tous") {
+                            
+                            Button("filter_all".localized) {
                                 selectedStatus = nil
                             }
-                            .buttonStyle(FilterButtonStyle(isActive: selectedStatus == nil))
+                            .buttonStyle(FilterButtonStyle(isActive: selectedStatus == nil, color: .gray))
                             
                             ForEach(DeliveryStatus.allCases, id: \.self) { status in
-                                Button(status.rawValue) {
+                                Button(status.localizedLabel) {
                                     selectedStatus = status
                                 }
-                                .buttonStyle(FilterButtonStyle(
-                                    isActive: selectedStatus == status,
-                                    color: status.color
-                                ))
+                                .buttonStyle(
+                                    FilterButtonStyle(
+                                        isActive: selectedStatus == status,
+                                        color: status.color
+                                    )
+                                )
                             }
                         }
                         .padding(.horizontal)
                     }
                     
-                    // Liste des livraisons
+                    
+                    // LISTE
                     LazyVStack(spacing: 12) {
                         ForEach(filteredDeliveries) { delivery in
                             DeliveryListItemView(delivery: delivery)
                                 .padding(.horizontal)
                         }
                     }
+                    
+                    FooterLanguageSwitcher()
                 }
                 .padding(.vertical)
             }
-            .background(Color(.systemGray5))
+            .background(Color.black)   // 👈 FOND NOIR SIMPLE
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Text("Dashboard")
+                    Text("dashboard_title".localized)
                         .font(.title2)
                         .fontWeight(.bold)
-                        .foregroundColor(.black)
+                        .foregroundColor(.white)
                 }
-                
+
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: {
-                        // Action refresh
-                    }) {
+                    Button(action: {}) {
                         Image(systemName: "arrow.clockwise")
-                            .foregroundColor(.black)
+                            .foregroundColor(.white)
                     }
                 }
             }
         }
     }
+
+    
 }
 
 // Style pour les boutons de filtre
