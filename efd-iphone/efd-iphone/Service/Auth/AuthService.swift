@@ -31,7 +31,7 @@ class AuthService {
 
     func login(email: String, password: String) async throws -> LoginResponse {
 
-        guard let url = URL(string: "http://192.168.0.41:3000/auth/login") else {
+        guard let url = URL(string: "https://nonresonant-sickeningly-tonie.ngrok-free.dev/auth/login") else { //ou 192.168.0.41
             throw URLError(.badURL)
         }
 

@@ -16,7 +16,7 @@ class AuthViewModel: ObservableObject {
 
     static let shared = AuthViewModel()
     
-    private init() {}
+    init() {}
 
     func login(email: String, password: String) async -> Bool {
         do {
@@ -63,4 +63,14 @@ class AuthViewModel: ObservableObject {
     }
 
 
+}
+
+extension AuthViewModel {
+    static var preview: AuthViewModel {
+        let vm = AuthViewModel()
+        vm.userEmail = "livreur@test.fr"
+        vm.userRole = "COURSIER"
+        vm.isAuthenticated = true
+        return vm
+    }
 }

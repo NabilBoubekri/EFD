@@ -15,7 +15,8 @@ struct ContentView: View {
         Group {
             if auth.isAuthenticated {
                 NavigationView {
-                    DashboardView()
+                    DashboardView(auth: AuthViewModel.shared)
+
                 }
             } else {
                 NavigationView {

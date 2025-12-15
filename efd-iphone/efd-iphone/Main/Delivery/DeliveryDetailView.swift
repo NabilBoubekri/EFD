@@ -14,7 +14,6 @@ struct DeliveryDetailView: View {
     
     @State private var region: MKCoordinateRegion
     @State private var showCamera = false
-    @State private var capturedImage: UIImage?
     
     init(delivery: Delivery) {
         self.delivery = delivery
@@ -99,30 +98,40 @@ struct DeliveryDetailView: View {
                
                 
                 
-                // PHOTO CARD
+                // QR SCAN CARD
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Preuve de livraison")
+                    Text("Scanner le colis")
                         .font(.headline)
                         .foregroundColor(.white)
-                    
+
                     ZStack {
                         RoundedRectangle(cornerRadius: 16)
-                                .fill(Color(.systemGray5).opacity(0.15))
-                                .frame(height: 200)
+                            .fill(Color(.systemGray5).opacity(0.15))
+                            .frame(height: 200)
 
-                            CameraPreview()
-                                .clipShape(RoundedRectangle(cornerRadius: 16))
-                                .frame(height: 200)
-                        
-                      
+                        VStack(spacing: 12) {
+                            Image(systemName: "qrcode.viewfinder")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 60, height: 60)
+                                .foregroundColor(.white)
+
+                            Text("Scanner le QR code du colis")
+                                .foregroundColor(.gray)
+                                .font(.subheadline)
+                        }
                     }
-                    .onTapGesture { showCamera = true }
-                    
-                    Button(action: { showCamera = true }) {
-                        Text("Prendre une photo")
+                    .onTapGesture {
+                        showCamera = true
+                    }
+
+                    Button {
+                        showCamera = true
+                    } label: {
+                        Text("Scanner le QR code")
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(Color.gray.opacity(0.3))
+                            .background(Color.blue.opacity(0.85))
                             .foregroundColor(.white)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
@@ -131,7 +140,7 @@ struct DeliveryDetailView: View {
                 .background(Color(.systemGray5).opacity(0.15))
                 .clipShape(RoundedRectangle(cornerRadius: 16))
                 .padding(.horizontal)
-                
+
                 
                 // VALIDATE BUTTON
                 Button(action: validateDelivery) {
@@ -153,8 +162,9 @@ struct DeliveryDetailView: View {
         .navigationTitle("Détails du colis")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showCamera) {
-            CameraView(image: $capturedImage)
+            QRScanView()
         }
+
     }
 }
 

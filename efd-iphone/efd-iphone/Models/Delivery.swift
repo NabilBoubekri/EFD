@@ -78,3 +78,18 @@ enum Priority: String, CaseIterable {
 }
 
 
+extension Delivery {
+    init(from dto: PackageDTO) {
+        self.packageNumber = dto.trackingId
+        self.customerName = "Client"
+        self.address = dto.deliveryAddress.street
+        self.city = dto.deliveryAddress.city
+        self.postalCode = dto.deliveryAddress.postalCode
+        self.latitude = dto.deliveryAddress.lat ?? 0
+        self.longitude = dto.deliveryAddress.lng ?? 0
+        self.scheduledDate = Date()
+        self.status = DeliveryStatus.from(apiStatus: dto.status)
+        self.estimatedDuration = 1800
+        self.priority = .medium
+    }
+}
