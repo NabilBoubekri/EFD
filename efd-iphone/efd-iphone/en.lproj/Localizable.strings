@@ -1,0 +1,27 @@
+//
+//  Localizable.strings
+//  efd-iphone
+//
+//  Created by ATTOUNGBRE Hallya on 23/11/2025.
+//
+"hello" = "Hello";
+"role" = "Role:";
+"today" = "Today";
+
+"dashboard_title" = "TEST_TITLE";
+
+"total" = "TOTAL";
+"deliveries" = "Deliveries";
+"completed" = "COMPLETED";
+"today_small" = "Today";
+"pending" = "PENDING";
+"to_deliver" = "To deliver";
+"duration" = "DURATION";
+"estimated_total" = "Estimated total";
+
+"filter_all" = "All";
+"filter_pending" = "Pending";
+"filter_in_progress" = "In progress";
+"filter_delivered" = "Delivered";
+"filter_failed" = "Failed";
+"filter_validated" = "Validated";

@@ -16,9 +16,11 @@ class MockData {
             address: "12 Rue de la République",
             city: "Paris",
             postalCode: "75001",
-            scheduledDate: Date().addingTimeInterval(3600), // +1h
+            latitude: 48.8592,
+            longitude: 2.3417,
+            scheduledDate: Date().addingTimeInterval(3600),
             status: .inProgress,
-            estimatedDuration: 1800, // 30min
+            estimatedDuration: 1800,
             priority: .high
         ),
         Delivery(
@@ -27,9 +29,11 @@ class MockData {
             address: "45 Avenue des Champs-Élysées",
             city: "Paris",
             postalCode: "75008",
-            scheduledDate: Date().addingTimeInterval(7200), // +2h
+            latitude: 48.8698,
+            longitude: 2.3073,
+            scheduledDate: Date().addingTimeInterval(7200),
             status: .pending,
-            estimatedDuration: 2400, // 40min
+            estimatedDuration: 2400,
             priority: .medium
         ),
         Delivery(
@@ -38,9 +42,11 @@ class MockData {
             address: "8 Rue du Commerce",
             city: "Lyon",
             postalCode: "69002",
-            scheduledDate: Date().addingTimeInterval(10800), // +3h
+            latitude: 45.7484,
+            longitude: 4.8357,
+            scheduledDate: Date().addingTimeInterval(10800),
             status: .pending,
-            estimatedDuration: 2700, // 45min
+            estimatedDuration: 2700,
             priority: .low
         ),
         Delivery(
@@ -49,9 +55,11 @@ class MockData {
             address: "23 Boulevard Saint-Germain",
             city: "Paris",
             postalCode: "75005",
-            scheduledDate: Date().addingTimeInterval(-3600), // -1h (en retard)
+            latitude: 48.8512,
+            longitude: 2.3470,
+            scheduledDate: Date().addingTimeInterval(-3600),
             status: .failed,
-            estimatedDuration: 2100, // 35min
+            estimatedDuration: 2100,
             priority: .urgent
         ),
         Delivery(
@@ -60,13 +68,15 @@ class MockData {
             address: "67 Rue de Rivoli",
             city: "Paris",
             postalCode: "75004",
-            scheduledDate: Date().addingTimeInterval(14400), // +4h
+            latitude: 48.8556,
+            longitude: 2.3600,
+            scheduledDate: Date().addingTimeInterval(14400),
             status: .pending,
-            estimatedDuration: 1800, // 30min
+            estimatedDuration: 1800,
             priority: .medium
         )
     ]
-    
+
     static var todaysStats: (total: Int, completed: Int, pending: Int) {
         let total = deliveries.count
         let completed = deliveries.filter { $0.status == .delivered || $0.status == .validated }.count

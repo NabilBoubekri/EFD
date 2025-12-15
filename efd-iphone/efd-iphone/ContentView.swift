@@ -8,14 +8,24 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var auth = AuthViewModel.shared
+    @ObservedObject private var lang = LanguageManager.shared
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            if auth.isAuthenticated {
+                NavigationView {
+                    DashboardView(auth: AuthViewModel.shared)
+
+                }
+            } else {
+                NavigationView {
+                    LoginView()
+                }
+            }
         }
-        .padding()
+        .environment(\.locale, lang.locale)
+        .id(lang.appLanguage)               
     }
 }
 

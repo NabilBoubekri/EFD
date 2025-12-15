@@ -1,0 +1,31 @@
+//
+//  Localizable.strings
+//  efd-iphone
+//
+//  Created by ATTOUNGBRE Hallya on 23/11/2025.
+//
+"hello" = "Hola";
+"role" = "Rol:";
+"today" = "Hoy";
+
+"dashboard_title" = "Panel";
+
+"total" = "TOTAL";
+"deliveries" = "Entregas";
+"completed" = "COMPLETADAS";
+"today_small" = "Hoy";
+"pending" = "PENDIENTES";
+"to_deliver" = "Por entregar";
+"duration" = "DURACIÓN";
+"estimated_total" = "Estimado total";
+
+"filter_all" = "Todos";
+"filter_pending" = "Pendientes";
+"filter_in_progress" = "En curso";
+"filter_delivered" = "Entregado";
+"filter_failed" = "Fallado";
+"filter_validated" = "Validado";
+"priority_low" = "Baja";
+"priority_medium" = "Media";
+"priority_high" = "Alta";
+"priority_urgent" = "Urgente";

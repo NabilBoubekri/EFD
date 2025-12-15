@@ -9,6 +9,9 @@ import SwiftUI
 
 @main
 struct efd_iphoneApp: App {
+    init() {
+            AuthViewModel.shared.loadSession()
+        }
     var body: some Scene {
         WindowGroup {
             ContentView()

@@ -9,134 +9,55 @@
 import SwiftUI
 
 struct DashboardView: View {
-    @State private var deliveries = MockData.deliveries
+
+    @State private var deliveries: [Delivery] = []
     @State private var selectedStatus: DeliveryStatus?
-    
+
+    @ObservedObject var auth: AuthViewModel
+    @ObservedObject private var lang = LanguageManager.shared
+
     private var filteredDeliveries: [Delivery] {
-        if let status = selectedStatus {
-            return deliveries.filter { $0.status == status }
-        }
-        return deliveries
+        guard let status = selectedStatus else { return deliveries }
+        return deliveries.filter { $0.status == status }
     }
-    
-    private var stats = MockData.todaysStats
-    
+
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
-                    // Header
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Bonjour, Livreur")
-                            .font(.title2)
-                            .fontWeight(.bold)
-                            .foregroundColor(.black)
-                        
-                        Text("Aujourd'hui, \(Date().formatted(date: .complete, time: .omitted))")
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal)
-                    
-                    // Cartes de statistiques
-                    LazyVGrid(columns: [
-                        GridItem(.flexible()),
-                        GridItem(.flexible())
-                    ], spacing: 16) {
-                        StatsCardView(
-                            title: "TOTAL",
-                            value: "\(stats.total)",
-                            subtitle: "Livraisons",
-                            icon: "shippingbox",
-                            color: .gray
-                        )
-                        
-                        StatsCardView(
-                            title: "TERMINÉES",
-                            value: "\(stats.completed)",
-                            subtitle: "Aujourd'hui",
-                            icon: "checkmark.circle",
-                            color: .green
-                        )
-                        
-                        StatsCardView(
-                            title: "EN ATTENTE",
-                            value: "\(stats.pending)",
-                            subtitle: "À livrer",
-                            icon: "clock",
-                            color: .orange
-                        )
-                        
-                        StatsCardView(
-                            title: "DURÉE",
-                            value: "6h30",
-                            subtitle: "Estimée totale",
-                            icon: "timer",
-                            color: .blue
-                        )
-                    }
-                    .padding(.horizontal)
-                    
-                    // Filtres par statut
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 12) {
-                            Button("Tous") {
-                                selectedStatus = nil
-                            }
-                            .buttonStyle(FilterButtonStyle(isActive: selectedStatus == nil))
-                            
-                            ForEach(DeliveryStatus.allCases, id: \.self) { status in
-                                Button(status.rawValue) {
-                                    selectedStatus = status
-                                }
-                                .buttonStyle(FilterButtonStyle(
-                                    isActive: selectedStatus == status,
-                                    color: status.color
-                                ))
-                            }
-                        }
-                        .padding(.horizontal)
-                    }
-                    
-                    // Liste des livraisons
-                    LazyVStack(spacing: 12) {
-                        ForEach(filteredDeliveries) { delivery in
-                            DeliveryListItemView(delivery: delivery)
-                                .padding(.horizontal)
-                        }
-                    }
+                VStack(spacing: 24) {
+                    header
+                    statsSection
+                    filtersSection
+                    deliveriesSection
                 }
                 .padding(.vertical)
             }
-            .background(Color(.systemGray5))
+            .background(Color.black.ignoresSafeArea())
+            .navigationTitle("Dashboard")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Text("Dashboard")
-                        .font(.title2)
-                        .fontWeight(.bold)
-                        .foregroundColor(.black)
-                }
-                
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: {
-                        // Action refresh
-                    }) {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        loadPackages()
+                    } label: {
                         Image(systemName: "arrow.clockwise")
-                            .foregroundColor(.black)
+                            .foregroundColor(.white)
                     }
                 }
             }
+        }
+        .onAppear {
+            loadPackages()
         }
     }
 }
 
-// Style pour les boutons de filtre
+    
+    // Style pour les boutons de filtre
 struct FilterButtonStyle: ButtonStyle {
     let isActive: Bool
     var color: Color = .black
-    
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.caption)
@@ -151,10 +72,127 @@ struct FilterButtonStyle: ButtonStyle {
             )
             .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
     }
-    
-    
 }
 
-#Preview {
-    DashboardView()
+private extension DashboardView {
+
+    var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Bonjour")
+                .foregroundColor(.gray)
+
+            Text(auth.userEmail)
+                .font(.title2)
+                .fontWeight(.bold)
+                .foregroundColor(.white)
+
+            Text(auth.userRole.uppercased())
+                .font(.caption)
+                .foregroundColor(.gray)
+
+            Text(Date().formatted(date: .long, time: .omitted))
+                .font(.caption)
+                .foregroundColor(.gray)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal)
+    }
+    
+    
+    var statsSection: some View {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 16) {
+
+                StatsCardView(
+                    title: "Total",
+                    value: "\(deliveries.count)",
+                    subtitle: "colis",
+                    icon: "shippingbox",
+                    color: .gray
+                )
+
+                StatsCardView(
+                    title: "Livrés",
+                    value: "\(deliveries.filter { $0.status == .delivered }.count)",
+                    subtitle: "aujourd’hui",
+                    icon: "checkmark.circle",
+                    color: .green
+                )
+
+                StatsCardView(
+                    title: "En cours",
+                    value: "\(deliveries.filter { $0.status == .inProgress }.count)",
+                    subtitle: "restants",
+                    icon: "clock",
+                    color: .orange
+                )
+
+                StatsCardView(
+                    title: "Durée",
+                    value: "6h30",
+                    subtitle: "estimée",
+                    icon: "timer",
+                    color: .blue
+                )
+            }
+            .padding(.horizontal)
+        }
+    
+    
+    var filtersSection: some View {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+
+                    Button("Tous") {
+                        selectedStatus = nil
+                    }
+                    .buttonStyle(FilterButtonStyle(isActive: selectedStatus == nil, color: .gray))
+
+                    ForEach(DeliveryStatus.allCases, id: \.self) { status in
+                        Button(status.localizedLabel) {
+                            selectedStatus = status
+                        }
+                        .buttonStyle(
+                            FilterButtonStyle(
+                                isActive: selectedStatus == status,
+                                color: status.color
+                            )
+                        )
+                    }
+                }
+                .padding(.horizontal)
+            }
+        }
 }
+
+private extension DashboardView {
+
+    var deliveriesSection: some View {
+        LazyVStack(spacing: 12) {
+            ForEach(filteredDeliveries) { delivery in
+                NavigationLink {
+                    DeliveryDetailView(delivery: delivery)
+                } label: {
+                    DeliveryListItemView(delivery: delivery)
+                }
+                .padding(.horizontal)
+            }
+        }
+    }
+}
+
+
+private extension DashboardView {
+
+    func loadPackages() {
+        PackagesAPI.fetchPackages { result in
+            self.deliveries = result
+        }
+    }
+}
+
+
+    
+#Preview {
+    DashboardView(auth: AuthViewModel.preview)
+}
+

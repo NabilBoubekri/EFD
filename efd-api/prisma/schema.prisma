@@ -30,6 +30,7 @@ enum PackageStatus {
     ASSIGNED
     OUT_FOR_DELIVERY
     DELIVERED
+    VALIDATED
     FAILED
     CANCELED
 }
