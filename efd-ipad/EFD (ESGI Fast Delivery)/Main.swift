@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct EFD__ESGI_Fast_Delivery_App: App {
+struct EFDApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
