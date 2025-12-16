@@ -8,17 +8,29 @@
 import SwiftUI
 
 struct ContentView: View {
+
+    @StateObject private var auth = AuthViewModel.shared
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            if auth.isAuthenticated {
+                NavigationView {
+                    DashboardView(auth: auth)
+
+                }
+            } else {
+                
+                    LoginView(auth: auth)
+                
+            }
         }
-        .padding()
+        .onAppear {
+            auth.loadSession()
+        }
     }
 }
 
 #Preview {
     ContentView()
+        .preferredColorScheme(.dark)
 }
