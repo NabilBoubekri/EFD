@@ -11,107 +11,110 @@ struct LoginView: View {
 
     var body: some View {
         ZStack {
-
-            // 🖼 Background image
-            Image("login_background")
-                .resizable()
-                .scaledToFill()
+            Color.black
                 .ignoresSafeArea()
 
-            // 🌑 Dark overlay (lisibilité)
-            Color.black.opacity(0.65)
-                .ignoresSafeArea()
+            HStack(spacing: 0) {
 
-            // 🧩 Login card
-            VStack(spacing: 28) {
+                VStack {
+                    Spacer()
 
-                // Title
-                VStack(spacing: 8) {
-                    Text("EFD Admin")
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.white)
+                    Image("login_image")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: 320)
+                        .opacity(0.9)
 
-                    Text("Administration panel")
-                        .font(.subheadline)
-                        .foregroundColor(.white.opacity(0.7))
+                    Spacer()
                 }
+                .frame(maxWidth: .infinity)
+                .background(Color.black)
 
-                // Email
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Email")
-                        .font(.caption)
-                        .foregroundColor(.white.opacity(0.7))
+                
+                VStack(alignment: .leading, spacing: 32) {
 
-                    TextField("enter email", text: $email)
-                        .textInputAutocapitalization(.never)
-                        .keyboardType(.emailAddress)
-                        .padding()
-                        .background(Color.white.opacity(0.08))
-                        .cornerRadius(12)
-                        .foregroundColor(.blue)
-                }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("EFD Admin")
+                            .font(.largeTitle)
+                            .fontWeight(.bold)
+                            .foregroundColor(.white)
 
-                // Password
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Password")
-                        .font(.caption)
-                        .foregroundColor(.white.opacity(0.7))
-
-                    SecureField("••••••••", text: $password)
-                        .padding()
-                        .background(Color.white.opacity(0.08))
-                        .cornerRadius(12)
-                        .foregroundColor(.white)
-                }
-
-                // Error
-                if showError {
-                    Text("Invalid credentials")
-                        .font(.caption)
-                        .foregroundColor(.red)
-                }
-
-                // Login button
-                Button {
-                    Task {
-                        isLoading = true
-                        let success = await auth.login(
-                            email: email,
-                            password: password
-                        )
-                        showError = !success
-                        isLoading = false
+                        Text("Administration panel")
+                            .font(.subheadline)
+                            .foregroundColor(.gray)
                     }
-                } label: {
-                    HStack {
-                        if isLoading {
-                            ProgressView()
-                                .tint(.white)
-                        } else {
-                            Text("Sign In")
-                                .fontWeight(.semibold)
+
+                    VStack(spacing: 20) {
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Email")
+                                .font(.caption)
+                                .foregroundColor(.gray)
+
+                            TextField("Entrer votre e-mail", text: $email)
+                                .textInputAutocapitalization(.never)
+                                .keyboardType(.emailAddress)
+                                .padding()
+                                .background(Color.white.opacity(0.05))
+                                .cornerRadius(8)
+                                .foregroundColor(.white)
                         }
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.blue)
-                    .cornerRadius(14)
-                    .foregroundColor(.white)
-                }
-                .disabled(isLoading)
 
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Password")
+                                .font(.caption)
+                                .foregroundColor(.gray)
+
+                            SecureField("••••••••", text: $password)
+                                .padding()
+                                .background(Color.white.opacity(0.05))
+                                .cornerRadius(8)
+                                .foregroundColor(.white)
+                        }
+
+                        if showError {
+                            Text("Invalid credentials")
+                                .font(.caption)
+                                .foregroundColor(.red)
+                        }
+
+                        Button {
+                            Task {
+                                isLoading = true
+                                let success = await auth.login(
+                                    email: email,
+                                    password: password
+                                )
+                                showError = !success
+                                isLoading = false
+                            }
+                        } label: {
+                            HStack {
+                                if isLoading {
+                                    ProgressView().tint(.white)
+                                } else {
+                                    Text("Sign in")
+                                        .fontWeight(.medium)
+                                }
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color.blue)
+                            .cornerRadius(8)
+                            .foregroundColor(.white)
+                        }
+                        .disabled(isLoading)
+                    }
+                    .frame(maxWidth: 360)
+
+                }
+                .padding(48)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(36)
-            .frame(maxWidth: 420)
-            .background(
-                Color.black.opacity(0.55)
-                    .blur(radius: 0)
-            )
-            .cornerRadius(24)
         }
     }
 }
+
 #Preview {
     LoginView(auth: AuthViewModel.shared)
         .preferredColorScheme(.dark)

@@ -14,10 +14,10 @@ struct ContentView: View {
     var body: some View {
         Group {
             if auth.isAuthenticated {
-                NavigationView {
+                
                     DashboardView(auth: auth)
 
-                }
+                
             } else {
                 
                     LoginView(auth: auth)
