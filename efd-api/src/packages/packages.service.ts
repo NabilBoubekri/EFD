@@ -3,10 +3,6 @@ import { CreatePackageDto } from './dto/create-package.dto';
 import { UpdatePackageDto } from './dto/update-package.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { randomUUID } from 'crypto';
-import { Injectable, NotFoundException } from '@nestjs/common'
-import { PrismaService } from 'src/prisma/prisma.service'
-import { CreatePackageDto } from './dto/create-package.dto'
-import { UpdatePackageDto } from './dto/update-package.dto'
 import { DeliverPackageDto } from './dto/deliver-packages.dto'
 import { PackageStatus } from '@prisma/client'
 
@@ -14,21 +10,44 @@ import { PackageStatus } from '@prisma/client'
 export class PackagesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(createPackageDto: CreatePackageDto) {
-    if (
-      createPackageDto.pickupAddressId === createPackageDto.deliveryAddressId
-    ) {
-      throw new NotFoundException(
-        'Pickup and delivery addresses cannot be the same',
-      );
-    }
-    return await this.prisma.package.create({
-      data: { ...createPackageDto, trackingId: randomUUID() },
-    });
-  }
+  async create(dto: CreatePackageDto, userId: string) {
+    const { pickupAddress, deliveryAddress, weight } = dto;
 
-  async findAll() {
-    return await this.prisma.package.findMany();
+    return this.prisma.$transaction(async (tx) => {
+      const pickup = await tx.address.create({
+        data: {
+          street: pickupAddress.street,
+          city: pickupAddress.city,
+          postalCode: pickupAddress.postalCode,
+          country: pickupAddress.country,
+        },
+      });
+
+      const delivery = await tx.address.create({
+        data: {
+          street: deliveryAddress.street,
+          city: deliveryAddress.city,
+          postalCode: deliveryAddress.postalCode,
+          country: deliveryAddress.country,
+        },
+      });
+
+      const pkg = await tx.package.create({
+        data: {
+          trackingId: randomUUID(),
+          pickupAddressId: pickup.id,
+          deliveryAddressId: delivery.id,
+          clientId: userId,
+          weight,
+        },
+        include: {
+          pickupAddress: true,
+          deliveryAddress: true,
+        },
+      });
+
+      return pkg;
+    });
   }
 
   async findOne(id: string) {
@@ -71,14 +90,6 @@ export class PackagesService {
         tourStop: true,
       }
     });
-  create(dto: CreatePackageDto) {
-    return this.prisma.package.create({
-      data: {
-        trackingId: dto.trackingId,
-        pickupAddressId: dto.pickupAddressId,
-        deliveryAddressId: dto.deliveryAddressId
-      }
-    })
   }
 
   findAll() {
@@ -107,13 +118,6 @@ export class PackagesService {
         deliveryAddress: true,
         tourStop: { include: { tour: true } }
       }
-    })
-  }
-
-  update(id: string, dto: UpdatePackageDto) {
-    return this.prisma.package.update({
-      where: { id },
-      data: dto
     })
   }
 
@@ -152,8 +156,31 @@ export class PackagesService {
 
     return { success: true }
   }
+  
+  async findAllForClient(userId: string) {
+    return await this.prisma.package.findMany({
+      where: { clientId: userId },
+      include: {
+        pickupAddress: true,
+        deliveryAddress: true,
+      },
+    });
+  }
 
-  remove(id: string) {
-    return this.prisma.package.delete({ where: { id } })
+  async findByTrackingId(trackingId: string) {
+    const pkg = await this.prisma.package.findUnique({
+      where: { trackingId },
+      include: {
+        pickupAddress: true,
+        deliveryAddress: true,
+        proof: true,
+      },
+    });
+
+    if (!pkg) {
+      throw new NotFoundException('Package not found');
+    }
+
+    return pkg;
   }
 }

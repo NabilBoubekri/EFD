@@ -1,25 +1,26 @@
-import { PackageStatus } from "@prisma/client";
-import { IsEnum, IsOptional, IsString } from "class-validator";
+import { PackageStatus } from '@prisma/client';
+import { Type } from 'class-transformer';
+import { IsEnum, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { CreateAddressDto } from 'src/address/dto/create-address.dto';
 
 export class CreatePackageDto {
-    @IsOptional()
-    @IsEnum(PackageStatus, { message: 'status must be a valid PackageStatus enum value' })
-    status?: PackageStatus;
+  @IsOptional()
+  @IsEnum(PackageStatus, {
+    message: 'status must be a valid PackageStatus enum value',
+  })
+  status?: PackageStatus;
 
-    @IsString()
-    pickupAddressId: string;
+  @ValidateNested()
+  @Type(() => CreateAddressDto)
+  pickupAddress: CreateAddressDto;
 
-    @IsString()
-    deliveryAddressId: string;
-import { IsString } from 'class-validator'
+  @ValidateNested()
+  @Type(() => CreateAddressDto)
+  deliveryAddress: CreateAddressDto;
 
-export class CreatePackageDto {
-  @IsString()
-  trackingId: string
+  @IsOptional()
+  trackingId: string;
 
-  @IsString()
-  pickupAddressId: string
-
-  @IsString()
-  deliveryAddressId: string
+  @IsNumber()
+  weight: number;
 }

@@ -16,6 +16,7 @@ datasource db {
 enum UserRole {
     ADMIN
     COURIER
+    CLIENT
 }
 
 enum TourStatus {
@@ -46,6 +47,7 @@ model User {
     updatedAt DateTime @updatedAt
 
     tours Tour[]
+    clientPackages Package[] @relation("ClientPackages")
 }
 
 model Address {
@@ -65,7 +67,11 @@ model Package {
     id         String        @id @default(cuid())
     trackingId String        @unique
     status     PackageStatus @default(CREATED)
+    weight     Decimal?
 
+    clientId String?
+    client   User? @relation("ClientPackages", fields: [clientId], references: [id])
+    
     pickupAddressId   String
     pickupAddress     Address @relation("pickupAddress", fields: [pickupAddressId], references: [id])
     deliveryAddressId String
