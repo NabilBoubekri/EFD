@@ -3,8 +3,8 @@ import { CreatePackageDto } from './dto/create-package.dto';
 import { UpdatePackageDto } from './dto/update-package.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { randomUUID } from 'crypto';
-import { DeliverPackageDto } from './dto/deliver-packages.dto'
-import { PackageStatus } from '@prisma/client'
+import { DeliverPackageDto } from './dto/deliver-packages.dto';
+import { PackageStatus } from '@prisma/client';
 
 @Injectable()
 export class PackagesService {
@@ -61,9 +61,28 @@ export class PackagesService {
     if (!packageFound) {
       return new NotFoundException('Package not found');
     }
+    const data: any = {
+      status: updatePackageDto.status,
+      weight: updatePackageDto.weight,
+      ...(updatePackageDto.pickupAddress && {
+        pickupAddress: {
+          update: {
+            ...updatePackageDto.pickupAddress,
+          },
+        },
+      }),
+      ...(updatePackageDto.deliveryAddress && {
+        deliveryAddress: {
+          update: {
+            ...updatePackageDto.deliveryAddress,
+          },
+        },
+      }),
+    };
     return await this.prisma.package.update({
       where: { id: id },
-      data: updatePackageDto,
+      include: { pickupAddress: true, deliveryAddress: true },
+      data: data,
     });
   }
 
@@ -88,7 +107,7 @@ export class PackagesService {
         pickupAddress: true,
         deliveryAddress: true,
         tourStop: true,
-      }
+      },
     });
   }
 
@@ -96,9 +115,9 @@ export class PackagesService {
     return this.prisma.package.findMany({
       include: {
         deliveryAddress: true,
-        tourStop: true
-      }
-    })
+        tourStop: true,
+      },
+    });
   }
 
   findById(id: string) {
@@ -106,9 +125,9 @@ export class PackagesService {
       where: { id },
       include: {
         deliveryAddress: true,
-        tourStop: { include: { tour: true } }
-      }
-    })
+        tourStop: { include: { tour: true } },
+      },
+    });
   }
 
   findByTracking(trackingId: string) {
@@ -116,31 +135,31 @@ export class PackagesService {
       where: { trackingId },
       include: {
         deliveryAddress: true,
-        tourStop: { include: { tour: true } }
-      }
-    })
+        tourStop: { include: { tour: true } },
+      },
+    });
   }
 
   async deliver(trackingId: string, dto: DeliverPackageDto) {
     const pkg = await this.prisma.package.findUnique({
       where: { trackingId },
-      include: { tourStop: true }
-    })
+      include: { tourStop: true },
+    });
 
-    if (!pkg) throw new NotFoundException('Package not found')
+    if (!pkg) throw new NotFoundException('Package not found');
 
     // 1. Update package
     await this.prisma.package.update({
       where: { id: pkg.id },
-      data: { status: PackageStatus.DELIVERED }
-    })
+      data: { status: PackageStatus.DELIVERED },
+    });
 
     // 2. Mark stop as completed
     if (pkg.tourStop) {
       await this.prisma.tourStop.update({
         where: { id: pkg.tourStop.id },
-        data: { completedAt: new Date() }
-      })
+        data: { completedAt: new Date() },
+      });
     }
 
     // 3. Create proof of delivery
@@ -150,13 +169,13 @@ export class PackagesService {
         photoUrl: dto.photoUrl,
         gpsLat: dto.lat,
         gpsLng: dto.lng,
-        notes: dto.notes
-      }
-    })
+        notes: dto.notes,
+      },
+    });
 
-    return { success: true }
+    return { success: true };
   }
-  
+
   async findAllForClient(userId: string) {
     return await this.prisma.package.findMany({
       where: { clientId: userId },
