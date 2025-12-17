@@ -6,6 +6,12 @@ import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { CourierModule } from './courier/courier.module';
+import { ToursModule } from './tours/tours.module';
+import { AddressModule } from './address/address.module';
+import { PackagesModule } from './packages/packages.module';
+
+@Module({
+  imports: [PrismaModule, AuthModule, UsersModule, CourierModule, ToursModule, AddressModule, PackagesModule],
 import { ConfigModule } from '@nestjs/config';
 import { PackagesModule } from './packages/packages.module';
 
