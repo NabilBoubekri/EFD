@@ -45,8 +45,17 @@ export class AuthService {
 
     const tokens = await this.signTokens(user.id, user.email, user.role);
     await this.updateRefreshHash(user.id, tokens.refreshToken);
-    return tokens;
-  }
+
+    return {
+    access_token: tokens.accessToken,
+    refresh_token: tokens.refreshToken,
+    user: {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    },
+  };
+}
 
   async refresh(userId: string, refreshToken: string): Promise<Tokens> {
     const user = await this.users.findById(userId);

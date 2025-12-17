@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:latest
+    image: postgres:15
     container_name: postgres_database
     environment:
       POSTGRES_USER: ${POSTGRES_USER}

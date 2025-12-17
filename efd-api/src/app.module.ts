@@ -12,6 +12,12 @@ import { PackagesModule } from './packages/packages.module';
 
 @Module({
   imports: [PrismaModule, AuthModule, UsersModule, CourierModule, ToursModule, AddressModule, PackagesModule],
+import { ConfigModule } from '@nestjs/config';
+import { PackagesModule } from './packages/packages.module';
+
+@Module({
+  imports: [ConfigModule.forRoot({ isGlobal: true }),
+    PrismaModule, AuthModule, UsersModule, CourierModule, PackagesModule],
   controllers: [AppController],
   providers: [AppService, PrismaService],
 })
