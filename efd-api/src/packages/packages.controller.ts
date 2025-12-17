@@ -1,26 +1,40 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common'
-import { PackagesService } from './packages.service'
-import { CreatePackageDto } from './dto/create-package.dto'
-import { UpdatePackageDto } from './dto/update-package.dto'
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Req } from '@nestjs/common';
+import { PackagesService } from './packages.service';
+import { CreatePackageDto } from './dto/create-package.dto';
+import { UpdatePackageDto } from './dto/update-package.dto';
+import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
+import { RolesGuard } from 'src/auth/guards/roles.guard';
+import { Roles } from 'src/auth/decorators/roles.decorator';
+import { UserRole } from 'src/common/enums/user-role.enum';
 import { DeliverPackageDto } from './dto/deliver-packages.dto'
 
 @Controller('packages')
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class PackagesController {
   constructor(private readonly packagesService: PackagesService) {}
 
+  @Roles(UserRole.ADMIN, UserRole.CLIENT)
   @Post()
-  create(@Body() dto: CreatePackageDto) {
-    return this.packagesService.create(dto)
+  create(@Body() createPackageDto: CreatePackageDto, @Req() req: any) {
+    return this.packagesService.create(createPackageDto, req.user.userId);
   }
 
+  @Roles(UserRole.ADMIN)
   @Get()
   findAll() {
-    return this.packagesService.findAll()
+    return this.packagesService.findAll();
   }
 
+  @Roles(UserRole.CLIENT)
+  @Get('me')
+  findAllForClient(@Req() req: any) {
+    return this.packagesService.findAllForClient(req.user.userId);
+  }
+
+  @Roles(UserRole.ADMIN)
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.packagesService.findById(id)
+    return this.packagesService.findOne(id);
   }
 
   @Get('tracking/:trackingId')
