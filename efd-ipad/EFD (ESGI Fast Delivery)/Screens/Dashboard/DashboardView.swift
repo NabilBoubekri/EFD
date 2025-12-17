@@ -6,111 +6,85 @@
 //
 
 import SwiftUI
+import Combine
+import CoreData
+
 
 struct DashboardView: View {
-
+    
     @ObservedObject var auth: AuthViewModel
-
+    @State private var selection: AdminSection? = .dashboard
+    
     var body: some View {
-        ZStack {
-            Color.black
-                .ignoresSafeArea()
-
-            VStack(alignment: .leading, spacing: 32) {
-
-                // 🔝 Header
-                HStack {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Dashboard")
-                            .font(.largeTitle)
-                            .fontWeight(.bold)
-                            .foregroundColor(.white)
-
-                        Text("Overview & quick actions")
-                            .foregroundColor(.gray)
-                            .font(.subheadline)
-                    }
-
-                    Spacer()
-
-                    Button("Logout") {
-                        auth.logout()
-                    }
-                    .foregroundColor(.red)
+        NavigationSplitView {
+            
+            List(selection: $selection) {
+                
+                Label("Dashboard", systemImage: "rectangle.grid.2x2")
+                    .tag(AdminSection.dashboard)
+                
+                Label("Packages", systemImage: "shippingbox")
+                    .tag(AdminSection.deliveries)
+                
+                Label("Livreurs", systemImage: "person.2")
+                    .tag(AdminSection.livreurs)
+                
+                Label("Planning", systemImage: "calendar")
+                    .tag(AdminSection.planning)
+                
+                Label("Tournées", systemImage: "map")
+                    .tag(AdminSection.tournee)
+                
+                Label("Carte", systemImage: "location")
+                    .tag(AdminSection.map)
+                
+                Divider()
+                
+                Button(role: .destructive) {
+                    auth.logout()
+                } label: {
+                    Label("Logout", systemImage: "arrow.backward.square")
                 }
-
-                // 🧱 Main content
-                HStack(alignment: .top, spacing: 32) {
-
-                    // 📊 Stats / Actions
-                    VStack(spacing: 24) {
-
-                        dashboardCard(
-                            title: "Deliveries",
-                            value: "128",
-                            subtitle: "Today"
-                        )
-
-                        dashboardCard(
-                            title: "Couriers",
-                            value: "12",
-                            subtitle: "Active"
-                        )
-
-                        dashboardCard(
-                            title: "Routes",
-                            value: "5",
-                            subtitle: "In progress"
-                        )
-                    }
-                    .frame(maxWidth: 360)
-
-                    // 🖼 Illustration (secondary)
-                    VStack {
-                        Spacer()
-
-                        Image("image_deliveries_dashboard")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(maxWidth: 420)
-                            .opacity(0.9)
-
-                        Spacer()
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-
-                Spacer()
+                
             }
-            .padding(40)
+            .listStyle(.sidebar)
+            .scrollContentBackground(.hidden)
+            .background(Color.black)
+            .navigationTitle("EFD ADBoard")
+            
+        } detail: {
+            
+            Group {
+                switch selection {
+                case .dashboard:
+                    DashboardHomeView()
+                case .deliveries:
+                    DeliveriesListView()
+                case .livreurs:
+                    LivreursListView()
+                case .planning:
+                    PlanningView()
+                case .tournee:
+                    TourneeListView()
+                case .map:
+                    AdminMapView()
+                case .none:
+                    Text("Sélectionnez un module")
+                        .foregroundColor(.white)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color.white)
+            
         }
+        .navigationSplitViewStyle(.balanced)
+        .background(Color.black)
+        .toolbarBackground(Color.black, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
+}
 
-    // 🔹 Reusable stat card
-    @ViewBuilder
-    private func dashboardCard(
-        title: String,
-        value: String,
-        subtitle: String
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-
-            Text(title)
-                .font(.headline)
-                .foregroundColor(.white)
-
-            Text(value)
-                .font(.largeTitle)
-                .fontWeight(.bold)
-                .foregroundColor(.white)
-
-            Text(subtitle)
-                .font(.caption)
-                .foregroundColor(.gray)
-        }
-        .padding(20)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.white.opacity(0.05))
-        .cornerRadius(12)
-    }
+#Preview {
+    DashboardView(auth: AuthViewModel.shared)
+        .preferredColorScheme(.dark)
 }
