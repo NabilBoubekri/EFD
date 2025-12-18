@@ -88,7 +88,7 @@ final class ApiClient {
 
         if endpoint.requiresAuth,
            (httpResponse.statusCode == 401 || httpResponse.statusCode == 403),
-           retryOnAuthFailure {
+           retryOnAuthFailure && !endpoint.path.contains("auth/refresh") {
 
             print("Auth failed, trying refresh token...")
 

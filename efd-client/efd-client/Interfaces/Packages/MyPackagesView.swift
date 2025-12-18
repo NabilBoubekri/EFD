@@ -10,7 +10,7 @@ import SwiftUI
 struct MyPackagesView: View {
     @StateObject private var vm = MyPackagesViewModel()
     @State private var isPresentingNewPackage = false
-
+    
     var body: some View {
         NavigationStack {
             Group {
@@ -68,15 +68,15 @@ struct MyPackagesView: View {
 
 struct PackageRowView: View {
     let package: Package
-
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Tracking: \(package.trackingId)")
                 .font(.headline)
-
+            
             Text("Statut : \(package.status.displayName)")
                 .font(.subheadline)
-
+            
             Text("Destination : \(package.deliveryAddress.city)")
                 .font(.subheadline)
                 .foregroundColor(.secondary)
@@ -86,8 +86,15 @@ struct PackageRowView: View {
 }
 
 struct PackageDetailView: View {
-    let package: Package
+    @State private var package: Package
+    @State private var isEditing = false
+    @State private var showQRCode = false
 
+    
+    init(package: Package) {
+        _package = State(initialValue: package)
+    }
+    
     var body: some View {
         Form {
             Section("Informations") {
@@ -96,19 +103,19 @@ struct PackageDetailView: View {
                 Text("Créé le : \(package.createdAt)")
             }
             .textSelection(.enabled)
-
+            
             Section("Adresse d'envoi") {
                 Text(package.pickupAddress.street)
                 Text("\(package.pickupAddress.postalCode) \(package.pickupAddress.city)")
                 Text(package.pickupAddress.country)
             }
-
+            
             Section("Adresse de livraison") {
                 Text(package.deliveryAddress.street)
                 Text("\(package.deliveryAddress.postalCode) \(package.deliveryAddress.city)")
                 Text(package.deliveryAddress.country)
             }
-
+            
             if let proof = package.proof {
                 Section("Preuve de livraison") {
                     Text("Photo : \(proof.photoUrl)")
@@ -119,6 +126,34 @@ struct PackageDetailView: View {
             }
         }
         .navigationTitle("Détail du colis")
+        .toolbar {
+            if package.status == .created {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Modifier") {
+                        isEditing = true
+                    }
+                }
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    showQRCode = true
+                } label: {
+                    Image(systemName: "qrcode")
+                }
+            }
+        }
+        .sheet(isPresented: $isEditing) {
+            NavigationStack {
+                EditPackageView(package: package) { updated in
+                    self.package = updated
+                }
+            }
+        }
+        .sheet(isPresented: $showQRCode) {
+            NavigationStack {
+                PackageQRCodeView(trackingId: package.trackingId)
+            }
+        }
     }
 }
 

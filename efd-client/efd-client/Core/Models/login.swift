@@ -11,8 +11,8 @@ struct LoginRequest: Encodable {
 }
 
 struct LoginResponse: Decodable {
-    let accessToken: String
-    let refreshToken: String
+    let access_token: String
+    let refresh_token: String
 }
 
 struct RegisterRequest: Encodable {
@@ -28,8 +28,8 @@ struct RefreshRequest: Encodable {
 }
 
 struct RefreshResponse: Decodable {
-    let accessToken: String
-    let refreshToken: String
+    let access_token: String
+    let refresh_token: String
 }
 
 struct UserResponse: Decodable {

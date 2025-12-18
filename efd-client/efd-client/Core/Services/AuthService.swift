@@ -21,7 +21,7 @@ final class AuthService {
         let body = LoginRequest(email: email, password: password)
         let response: LoginResponse = try await api.request(endpoints, body: body)
         
-        tokenStore.save(accessToken: response.accessToken, refreshToken: response.refreshToken)
+        tokenStore.save(accessToken: response.access_token, refreshToken: response.refresh_token)
     }
     
     func register(email: String, password: String) async throws {
@@ -29,7 +29,7 @@ final class AuthService {
         let body = RegisterRequest(email: email, password: password, role: "CLIENT")
         let response: LoginResponse = try await api.request(endpoints, body: body)
         
-        tokenStore.save(accessToken: response.accessToken, refreshToken: response.refreshToken)
+        tokenStore.save(accessToken: response.access_token, refreshToken: response.refresh_token)
     }
     
     func logout() async throws {
@@ -54,12 +54,12 @@ final class AuthService {
             let response: RefreshResponse = try await api.request(endpoint, body: body, useRefreshToken: true)
 
             tokenStore.save(
-                accessToken: response.accessToken,
-                refreshToken: response.refreshToken
+                accessToken: response.access_token,
+                refreshToken: response.refresh_token
             )
 
-            api.setAccessToken(response.accessToken)
-            api.setRefreshToken(response.refreshToken)
+            api.setAccessToken(response.access_token)
+            api.setRefreshToken(response.refresh_token)
         }
     
     func getCurrentUser() async throws -> UserResponse {

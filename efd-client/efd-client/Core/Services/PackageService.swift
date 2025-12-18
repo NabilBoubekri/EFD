@@ -43,4 +43,13 @@ final class PackageService {
 
         return try await api.request(endpoint, body: request)
     }
+    
+    func updatePackage(id: String, request: UpdatePackageRequest) async throws -> Package {
+        let endpoint = Endpoint(
+            method: .PATCH,
+            path: "/packages/\(id)",
+            requiresAuth: true
+        )
+        return try await api.request(endpoint, body: request)
+    }
 }
