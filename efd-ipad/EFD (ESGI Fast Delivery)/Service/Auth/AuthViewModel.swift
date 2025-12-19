@@ -69,4 +69,8 @@ class AuthViewModel: ObservableObject {
 
         self.isAuthenticated = false
     }
+    
+    var accessToken: String? {
+        UserDefaults.standard.string(forKey: "access_token")
+    }
 }

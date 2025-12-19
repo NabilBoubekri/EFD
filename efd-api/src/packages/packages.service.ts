@@ -111,11 +111,19 @@ export class PackagesService {
     });
   }
 
-  findAll() {
+  findAll(filters?: { status?: PackageStatus }) {
+    const where: any = {};
+    if (filters?.status) where.status = filters.status;
+
     return this.prisma.package.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
       include: {
+        pickupAddress: true,
         deliveryAddress: true,
-        tourStop: true,
+        client: { select: { id: true, email: true, role: true } },
+        proof: true,
+        tourStop: { select: { id: true, tourId: true, sequence: true } },
       },
     });
   }
@@ -134,8 +142,27 @@ export class PackagesService {
     return this.prisma.package.findUnique({
       where: { trackingId },
       include: {
+        pickupAddress: true,
         deliveryAddress: true,
-        tourStop: { include: { tour: true } },
+        tourStop: {
+          include: {
+            tour: {
+              include: {
+                stops: {
+                  orderBy: { sequence: 'asc' },
+                  include: {
+                    package: {
+                      include: {
+                        pickupAddress: true,
+                        deliveryAddress: true,
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
       },
     });
   }

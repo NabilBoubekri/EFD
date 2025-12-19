@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Req } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Req, Query } from '@nestjs/common';
 import { PackagesService } from './packages.service';
 import { CreatePackageDto } from './dto/create-package.dto';
 import { UpdatePackageDto } from './dto/update-package.dto';
@@ -7,6 +7,7 @@ import { RolesGuard } from 'src/auth/guards/roles.guard';
 import { Roles } from 'src/auth/decorators/roles.decorator';
 import { UserRole } from 'src/common/enums/user-role.enum';
 import { DeliverPackageDto } from './dto/deliver-packages.dto'
+import { PackageStatus } from 'src/common/enums/package-status.enum';
 
 @Controller('packages')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -21,8 +22,8 @@ export class PackagesController {
 
   @Roles(UserRole.ADMIN)
   @Get()
-  findAll() {
-    return this.packagesService.findAll();
+  findAll(@Query('status') status?: PackageStatus) {
+    return this.packagesService.findAll({ status });
   }
 
   @Roles(UserRole.CLIENT)

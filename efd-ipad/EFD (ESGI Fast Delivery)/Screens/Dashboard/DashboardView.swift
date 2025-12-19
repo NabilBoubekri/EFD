@@ -9,7 +9,6 @@ import SwiftUI
 import Combine
 import CoreData
 
-
 struct DashboardView: View {
     
     @ObservedObject var auth: AuthViewModel
@@ -20,14 +19,10 @@ struct DashboardView: View {
     
     @StateObject private var deliveries = DeliveriesViewModel()
     @StateObject private var livreurs = UsersViewModel()
-
     
-    //Création livreur et package
-    
+    // Création livreur et package
     @State private var isCreatingUser = false
     @State private var isCreatingPackage = false
-
-
     
     var body: some View {
         NavigationSplitView {
@@ -36,7 +31,6 @@ struct DashboardView: View {
                 
                 Label("Dashboard", systemImage: "rectangle.grid.2x2")
                     .tag(AdminSection.dashboard)
-                    
                 
                 Label("Packages", systemImage: "shippingbox")
                     .tag(AdminSection.deliveries)
@@ -59,62 +53,65 @@ struct DashboardView: View {
                     auth.logout()
                 } label: {
                     Label("Logout", systemImage: "arrow.backward.square")
-                        .foregroundColor(Color.red)
+                        .foregroundColor(.red)
                 }
-                
             }
             .listStyle(.sidebar)
             .navigationTitle("EFD ADBoard")
             
-            
         } detail: {
-            
-            Group {
-                switch selection {
-                case .dashboard:
-                    DashboardHomeView(deliveries: deliveries, livreurs: livreurs)
-                case .deliveries:
-                    if isCreatingPackage {
-                        CreatePackageView(isCreating: $isCreatingPackage)
+            NavigationStack {
+                Group {
+                    switch selection {
+                    case .dashboard:
+                        DashboardHomeView(deliveries: deliveries, livreurs: livreurs)
+                        
+                    case .deliveries:
+                        if isCreatingPackage {
+                            CreatePackageView(isCreating: $isCreatingPackage)
                         } else if let package = selectedPackage {
-                        PackageDetailView(package: package)
-                    }
-                    else {
-                        DeliveriesListView(selectedPackage: $selectedPackage,
-                            onCreate: {isCreatingPackage = true}
-                             )
-                    }
-
-                case .livreurs:
-                    if isCreatingUser {
+                            PackageDetailView(package: package)
+                        } else {
+                            DeliveriesListView(
+                                selectedPackage: $selectedPackage,
+                                onCreate: { isCreatingPackage = true }
+                            )
+                        }
+                        
+                    case .livreurs:
+                        if isCreatingUser {
                             CreateUserView(isCreating: $isCreatingUser)
                         } else if let user = selectedUser {
-                        UserDetailView(user: user)
-                    } else {
-                        UsersListView(selectedUser: $selectedUser,
-                        onCreate: {
-                            isCreatingUser = true
-                        })
-
+                            UserDetailView(user: user)
+                        } else {
+                            UsersListView(
+                                selectedUser: $selectedUser,
+                                onCreate: { isCreatingUser = true }
+                            )
+                        }
+                        
+                    case .planning:
+                        PlanningView()
+                        
+                    case .tournee:
+                        TourneeListView()
+                        
+                    case .map:
+                        AdminMapView()
+                        
+                    case .none:
+                        DashboardHomeView(deliveries: deliveries, livreurs: livreurs)
                     }
-                case .planning:
-                    PlanningView()
-                case .tournee:
-                    TourneeListView()
-                case .map:
-                    AdminMapView()
-                case .none:
-                    DashboardHomeView(deliveries: deliveries, livreurs: livreurs)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.white)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.blue.opacity(0.5))
-            .foregroundColor(Color.blue)
             .onChange(of: selection) { _ in
                 selectedPackage = nil
                 selectedUser = nil
+                isCreatingPackage = false
+                isCreatingUser = false
             }
-
         }
         .navigationSplitViewStyle(.balanced)
         .preferredColorScheme(.dark)
@@ -122,9 +119,6 @@ struct DashboardView: View {
             await deliveries.loadPackages()
             await livreurs.loadUsers()
         }
-
-
-
     }
 }
 

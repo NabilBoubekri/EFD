@@ -1,4 +1,16 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreateTourDto } from './create-tour.dto';
+import { IsDateString, IsOptional, IsString, IsEnum } from 'class-validator';
+import { TourStatus } from '@prisma/client';
 
-export class UpdateTourDto extends PartialType(CreateTourDto) {}
+export class UpdateTourDto {
+  @IsOptional()
+  @IsDateString()
+  date?: string;
+
+  @IsOptional()
+  @IsEnum(TourStatus)
+  status?: TourStatus;
+
+  @IsOptional()
+  @IsString()
+  courierId?: string | null;
+}

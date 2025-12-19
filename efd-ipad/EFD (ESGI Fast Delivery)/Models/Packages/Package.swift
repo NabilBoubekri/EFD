@@ -7,7 +7,6 @@
 
 import Foundation
 
-// MARK: - Package
 struct Package: Identifiable, Decodable {
     let id: String
     let trackingId: String
