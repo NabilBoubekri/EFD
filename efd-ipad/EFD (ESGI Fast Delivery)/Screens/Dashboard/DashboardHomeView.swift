@@ -11,6 +11,9 @@ import SwiftUI
 import SwiftUI
 
 struct DashboardHomeView: View {
+    
+    @ObservedObject var deliveries : DeliveriesViewModel
+    @ObservedObject var livreurs: UsersViewModel
 
     var body: some View {
 
@@ -52,8 +55,8 @@ struct DashboardHomeView: View {
 
                     // Stats
                     HStack(spacing: 24) {
-                        statCard("Deliveries", "128", "Today")
-                        statCard("Couriers", "12", "Active")
+                        statCard("Deliveries", "\(deliveries.packages.count)", "Today")
+                        statCard("Couriers", "\(livreurs.users.count)", "Active")
                         statCard("Routes", "5", "In progress")
                     }
                     .padding(10)

@@ -107,5 +107,57 @@ final class PackagesService {
         
         print("package créé")
     }
+    
+    
+    func updatePackageStatus(
+        packageId: String,
+        status: PackageStatus
+    ) async throws {
+
+        guard let token = UserDefaults.standard.string(forKey: "access_token") else {
+            throw URLError(.userAuthenticationRequired)
+        }
+
+        let url = URL(string: "\(APIConfig.baseURL)/packages/\(packageId)")!
+        var request = URLRequest(url: url)
+        request.httpMethod = "PATCH"
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        let body = [
+            "status": status.rawValue
+        ]
+
+        request.httpBody = try JSONSerialization.data(withJSONObject: body)
+
+        let (_, response) = try await URLSession.shared.data(for: request)
+
+        guard let http = response as? HTTPURLResponse,
+              (200...299).contains(http.statusCode) else {
+            throw URLError(.badServerResponse)
+        }
+    }
+    
+    
+    func deletePackage(packageId: String) async throws {
+
+        guard let token = UserDefaults.standard.string(forKey: "access_token") else {
+            throw URLError(.userAuthenticationRequired)
+        }
+
+        let url = URL(string: "\(APIConfig.baseURL)/packages/\(packageId)")!
+        var request = URLRequest(url: url)
+        request.httpMethod = "DELETE"
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+
+        let (_, response) = try await URLSession.shared.data(for: request)
+
+        guard let http = response as? HTTPURLResponse,
+              (200...299).contains(http.statusCode) else {
+            throw URLError(.badServerResponse)
+        }
+    }
+
+
 
 }

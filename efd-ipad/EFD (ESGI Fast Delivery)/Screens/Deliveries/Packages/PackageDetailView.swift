@@ -13,6 +13,11 @@ struct PackageDetailView: View {
     
     @State private var selectedStatus: PackageStatus
     @Environment(\.dismiss) private var dismiss
+    init(package: Package) {
+        self.package = package
+        _selectedStatus = State(initialValue: package.status)
+    }
+
 
 
     var body: some View {
@@ -43,7 +48,7 @@ struct PackageDetailView: View {
                             .font(.largeTitle.bold())
                             .foregroundColor(.white)
 
-                        statusBadge
+                        statusPicker
                     }
 
                     // ℹ️ INFOS CARD
@@ -72,9 +77,36 @@ struct PackageDetailView: View {
 
                     // ✏️ ACTIONS
                     HStack(spacing: 16) {
-                        actionButton("Enregistrer", icon: "pencil")
-                        actionButton("Marquer livré", icon: "checkmark.seal")
-                        actionButton("Supprimer", icon: "trash", destructive: true)
+                        actionButton("Enregistrer", icon: "pencil") {
+                            Task {
+                                do {
+                                    try await PackagesService.shared.updatePackageStatus(
+                                        packageId: package.id,
+                                        status: selectedStatus
+                                    )
+                                    dismiss()
+                                } catch {
+                                    print("❌ Erreur PATCH status")
+                                }
+                            }
+                        }
+
+                        actionButton("Marquer livré", icon: "checkmark.seal"){
+                            
+                        }
+                        actionButton("Supprimer", icon: "trash", destructive: true) {
+                            Task {
+                                do {
+                                    try await PackagesService.shared.deletePackage(
+                                        packageId: package.id
+                                    )
+                                    dismiss()
+                                } catch {
+                                    print("❌ Erreur suppression colis")
+                                }
+                            }
+                        }
+
                     }
                     EmptyMap()
                         .frame(height: 200)
@@ -91,14 +123,24 @@ struct PackageDetailView: View {
 
     // MARK: - Components
 
-    private var statusBadge: some View {
-        Text(package.status.label)
-            .font(.caption.bold())
-            .padding(.horizontal, 14)
-            .padding(.vertical, 6)
-            .background(badgeColor.opacity(0.25))
-            .foregroundColor(badgeColor)
-            .cornerRadius(12)
+    private var statusPicker: some View {
+        Menu {
+            ForEach(PackageStatus.allCases) { status in
+                Button {
+                    selectedStatus = status
+                } label: {
+                    Label(status.label, systemImage: "circle.fill")
+                }
+            }
+        } label: {
+            Text(selectedStatus.label)
+                .font(.caption.bold())
+                .padding(.horizontal, 14)
+                .padding(.vertical, 6)
+                .background(badgeColor(for: selectedStatus).opacity(0.25))
+                .foregroundColor(badgeColor(for: selectedStatus))
+                .cornerRadius(12)
+        }
     }
 
     private func infoCard(@ViewBuilder content: () -> some View) -> some View {
@@ -154,9 +196,10 @@ struct PackageDetailView: View {
     private func actionButton(
         _ title: String,
         icon: String,
-        destructive: Bool = false
+        destructive: Bool = false,
+        action: @escaping () -> Void
     ) -> some View {
-        Button {} label: {
+        Button(action: action) {
             Label(title, systemImage: icon)
                 .font(.subheadline.bold())
                 .foregroundColor(destructive ? .red : .white)
@@ -168,17 +211,18 @@ struct PackageDetailView: View {
         .buttonStyle(.plain)
     }
 
-    private var badgeColor: Color {
-        switch package.status {
+
+    private func badgeColor(for status: PackageStatus) -> Color {
+        switch status {
         case .pending: return .gray
         case .outForDelivery: return .blue
         case .delivered: return .green
         case .cancelled: return .red
-        case .assigned:return .pink
-        case .created:return .purple
-            
+        case .assigned: return .pink
+        case .created: return .purple
         }
     }
+
 }
 
 
