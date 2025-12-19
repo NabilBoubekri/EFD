@@ -15,6 +15,16 @@ struct DashboardView: View {
     @ObservedObject var auth: AuthViewModel
     @State private var selection: AdminSection? = .dashboard
     
+    @State private var selectedPackage: Package?
+    @State private var selectedUser: User?
+    
+    //Création livreur et package
+    
+    @State private var isCreatingUser = false
+    @State private var isCreatingPackage = false
+
+
+    
     var body: some View {
         NavigationSplitView {
             
@@ -22,6 +32,7 @@ struct DashboardView: View {
                 
                 Label("Dashboard", systemImage: "rectangle.grid.2x2")
                     .tag(AdminSection.dashboard)
+                    
                 
                 Label("Packages", systemImage: "shippingbox")
                     .tag(AdminSection.deliveries)
@@ -44,13 +55,13 @@ struct DashboardView: View {
                     auth.logout()
                 } label: {
                     Label("Logout", systemImage: "arrow.backward.square")
+                        .foregroundColor(Color.red)
                 }
                 
             }
             .listStyle(.sidebar)
-            .scrollContentBackground(.hidden)
-            .background(Color.black)
             .navigationTitle("EFD ADBoard")
+            
             
         } detail: {
             
@@ -59,9 +70,29 @@ struct DashboardView: View {
                 case .dashboard:
                     DashboardHomeView()
                 case .deliveries:
-                    DeliveriesListView()
+                    if isCreatingPackage {
+                        CreatePackageView(isCreating: $isCreatingPackage)
+                        } else if let package = selectedPackage {
+                        PackageDetailView(package: package)
+                    }
+                    else {
+                        DeliveriesListView(selectedPackage: $selectedPackage,
+                            onCreate: {isCreatingPackage = true}
+                             )
+                    }
+
                 case .livreurs:
-                    LivreursListView()
+                    if isCreatingUser {
+                            CreateUserView(isCreating: $isCreatingUser)
+                        } else if let user = selectedUser {
+                        UserDetailView(user: user)
+                    } else {
+                        UsersListView(selectedUser: $selectedUser,
+                        onCreate: {
+                            isCreatingUser = true
+                        })
+
+                    }
                 case .planning:
                     PlanningView()
                 case .tournee:
@@ -70,17 +101,23 @@ struct DashboardView: View {
                     AdminMapView()
                 case .none:
                     Text("Sélectionnez un module")
-                        .foregroundColor(.white)
+                        .foregroundColor(.blue)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.white)
+            .background(Color.blue.opacity(0.5))
+            .foregroundColor(Color.blue)
             
+            .onChange(of: selection) { _ in
+                selectedPackage = nil
+                selectedUser = nil
+            }
+
         }
         .navigationSplitViewStyle(.balanced)
-        .background(Color.black)
-        .toolbarBackground(Color.black, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .preferredColorScheme(.dark)
+
+
     }
 }
 

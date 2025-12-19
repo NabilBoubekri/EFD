@@ -12,15 +12,42 @@ struct PackageDTO: Decodable {
     let id: String
     let trackingId: String
     let status: String
+    let weight: String?
+    let clientId: String?
+    let tour: TourStop?
+    let createdAt: Date
+    let updatedAt: Date
     let deliveryAddress: AddressDTO
 }
 
-struct AddressDTO: Decodable {
+
+
+
+struct TourStop: Decodable {
+    let id: String
+    let sequence: Int
+    let plannedEta: Date?
+    let completedAt: Date?
+    let tour: Tour?
+}
+
+struct Tour: Decodable {
+    let id: String
+    let date: Date
+    let status: String
+    let courierId: String
+}
+
+struct Address: Decodable {
+    let id: String
     let street: String
     let city: String
     let postalCode: String
-    let lat: Double?
-    let lng: Double?
+    let country: String
+    let lat: String?
+    let lng: String?
+}
+    
 
     enum CodingKeys: String, CodingKey {
         case street, city, postalCode, lat, lng

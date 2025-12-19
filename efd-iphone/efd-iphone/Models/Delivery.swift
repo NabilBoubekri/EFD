@@ -7,7 +7,7 @@
 
 
 import Foundation
-import SwiftUICore
+import SwiftUI
 import CoreLocation
 
 struct Delivery: Identifiable {

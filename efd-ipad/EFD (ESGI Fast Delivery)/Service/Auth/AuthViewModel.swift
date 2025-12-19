@@ -14,7 +14,7 @@ class AuthViewModel: ObservableObject {
 
     @Published var isAuthenticated = false
     @Published var userEmail: String = ""
-    @Published var userRole: String = ""
+    @Published var userRole: UserRole?
 
     static let shared = AuthViewModel()
 
@@ -36,7 +36,7 @@ class AuthViewModel: ObservableObject {
             UserDefaults.standard.set(result.access_token, forKey: "access_token")
             UserDefaults.standard.set(result.refresh_token, forKey: "refresh_token")
             UserDefaults.standard.set(result.user.email, forKey: "user_email")
-            UserDefaults.standard.set(result.user.role, forKey: "user_role")
+            UserDefaults.standard.set(result.user.role.rawValue, forKey: "user_role")
 
             return true
 
@@ -51,7 +51,10 @@ class AuthViewModel: ObservableObject {
 
         if token != nil {
             self.userEmail = UserDefaults.standard.string(forKey: "user_email") ?? ""
-            self.userRole = UserDefaults.standard.string(forKey: "user_role") ?? ""
+            
+            if let roleRaw = UserDefaults.standard.string(forKey: "user_role"){
+                self.userRole = UserRole(rawValue: roleRaw)
+            }
             self.isAuthenticated = true
         } else {
             self.isAuthenticated = false

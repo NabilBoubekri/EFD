@@ -15,6 +15,7 @@ struct ContentView: View {
         Group {
             if auth.isAuthenticated {
                 
+                
                     DashboardView(auth: auth)
 
                 

@@ -18,12 +18,14 @@ export class UsersService {
         return this.prisma.user.findMany();
     }
     
-    create(data: { passwordHash: string, email: string, role: UserRole }) {
-        return this.prisma.user.create({ data: {
-            email: data.email,
-            passwordHash: data.passwordHash,
-            role: data.role
-        } });
+    create(data: { email: string; passwordHash: string; role: UserRole }) {
+        return this.prisma.user.create({
+            data: {
+                email: data.email,
+                passwordHash: data.passwordHash,
+                role: data.role
+            }
+        });
     }
 
     updateRefreshHash(userId: string, refreshTokenHash: string){
