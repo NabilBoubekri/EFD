@@ -44,9 +44,6 @@ struct DashboardView: View {
                 Label("Tournées", systemImage: "map")
                     .tag(AdminSection.tournee)
                 
-                Label("Carte", systemImage: "location")
-                    .tag(AdminSection.map)
-                
                 Divider()
                 
                 Button(role: .destructive) {
