@@ -15,6 +15,20 @@ struct DashboardView: View {
     @ObservedObject var auth: AuthViewModel
     @State private var selection: AdminSection? = .dashboard
     
+    @State private var selectedPackage: Package?
+    @State private var selectedUser: User?
+    
+    @StateObject private var deliveries = DeliveriesViewModel()
+    @StateObject private var livreurs = UsersViewModel()
+
+    
+    //Création livreur et package
+    
+    @State private var isCreatingUser = false
+    @State private var isCreatingPackage = false
+
+
+    
     var body: some View {
         NavigationSplitView {
             
@@ -22,11 +36,12 @@ struct DashboardView: View {
                 
                 Label("Dashboard", systemImage: "rectangle.grid.2x2")
                     .tag(AdminSection.dashboard)
+                    
                 
                 Label("Packages", systemImage: "shippingbox")
                     .tag(AdminSection.deliveries)
                 
-                Label("Livreurs", systemImage: "person.2")
+                Label("Utilisateurs", systemImage: "person.2")
                     .tag(AdminSection.livreurs)
                 
                 Label("Planning", systemImage: "calendar")
@@ -44,24 +59,44 @@ struct DashboardView: View {
                     auth.logout()
                 } label: {
                     Label("Logout", systemImage: "arrow.backward.square")
+                        .foregroundColor(Color.red)
                 }
                 
             }
             .listStyle(.sidebar)
-            .scrollContentBackground(.hidden)
-            .background(Color.black)
             .navigationTitle("EFD ADBoard")
+            
             
         } detail: {
             
             Group {
                 switch selection {
                 case .dashboard:
-                    DashboardHomeView()
+                    DashboardHomeView(deliveries: deliveries, livreurs: livreurs)
                 case .deliveries:
-                    DeliveriesListView()
+                    if isCreatingPackage {
+                        CreatePackageView(isCreating: $isCreatingPackage)
+                        } else if let package = selectedPackage {
+                        PackageDetailView(package: package)
+                    }
+                    else {
+                        DeliveriesListView(selectedPackage: $selectedPackage,
+                            onCreate: {isCreatingPackage = true}
+                             )
+                    }
+
                 case .livreurs:
-                    LivreursListView()
+                    if isCreatingUser {
+                            CreateUserView(isCreating: $isCreatingUser)
+                        } else if let user = selectedUser {
+                        UserDetailView(user: user)
+                    } else {
+                        UsersListView(selectedUser: $selectedUser,
+                        onCreate: {
+                            isCreatingUser = true
+                        })
+
+                    }
                 case .planning:
                     PlanningView()
                 case .tournee:
@@ -69,18 +104,27 @@ struct DashboardView: View {
                 case .map:
                     AdminMapView()
                 case .none:
-                    Text("Sélectionnez un module")
-                        .foregroundColor(.white)
+                    DashboardHomeView(deliveries: deliveries, livreurs: livreurs)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.white)
-            
+            .background(Color.blue.opacity(0.5))
+            .foregroundColor(Color.blue)
+            .onChange(of: selection) { _ in
+                selectedPackage = nil
+                selectedUser = nil
+            }
+
         }
         .navigationSplitViewStyle(.balanced)
-        .background(Color.black)
-        .toolbarBackground(Color.black, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .preferredColorScheme(.dark)
+        .task {
+            await deliveries.loadPackages()
+            await livreurs.loadUsers()
+        }
+
+
+
     }
 }
 

@@ -7,9 +7,16 @@
 
 import Foundation
 
-class Package {
-    var id: String,
-    var trackingId: String,
-        
-    
+// MARK: - Package
+struct Package: Identifiable, Decodable {
+    let id: String
+    let trackingId: String
+    let status: PackageStatus
+    let weight: String?
+    let clientId: String?
+    let createdAt: Date
+    let updatedAt: Date
+
+    let deliveryAddress: Address?
+    let tourStop: TourStop?
 }
