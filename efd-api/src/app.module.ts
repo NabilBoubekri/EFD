@@ -13,7 +13,7 @@ import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, UsersModule, CourierModule, ToursModule, AddressModule, PackagesModule],
-  controllers: [AppController ],
+  controllers: [AppController],
   providers: [AppService, PrismaService],
 })
 export class AppModule {}
